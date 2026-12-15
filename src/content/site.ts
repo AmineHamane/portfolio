@@ -1,4 +1,5 @@
 import type { SiteContent } from "./types";
+import { aiVideoStudio, automationToolbox, lotline, m365Lab, tripChecker, votreTuteur } from "./recentProjects";
 
 const GITHUB_URL = "https://github.com/AmineHamane";
 
@@ -6,8 +7,8 @@ export const site: SiteContent = {
   identity: {
     name: "Amine Hamane",
     title: {
-      en: "Python Developer · Data Science · Machine Learning · Generative AI",
-      fr: "Développeur Python · Data Science · Machine Learning · IA générative",
+      en: "Python Developer · Automation & AI · Microsoft 365 / Azure",
+      fr: "Développeur Python · Automatisation et IA · Microsoft 365 / Azure",
     },
     location: { en: "Brossard, QC · Canada", fr: "Brossard, QC · Canada" },
     phone: "514-464-8278",
@@ -22,23 +23,24 @@ export const site: SiteContent = {
 
   hero: {
     eyebrow: {
-      en: "Python · ML · Data · Generative AI",
-      fr: "Python · ML · Data · IA générative",
+      en: "Automation · AI · Microsoft 365 · Data",
+      fr: "Automatisation · IA · Microsoft 365 · Données",
     },
     headline: {
-      en: "I turn data and machine learning into systems that actually run.",
-      fr: "Je transforme la donnée et le machine learning en systèmes qui tournent vraiment.",
+      en: "I turn data, AI and automation into systems that actually run.",
+      fr: "Je transforme la donnée, l'IA et l'automatisation en systèmes qui tournent vraiment.",
     },
     subhead: {
-      en: "Python developer with 5+ years in IT — building end-to-end ML, data pipelines, and AI-powered backends, from deep-learning models to live, API-integrated applications.",
-      fr: "Développeur Python avec plus de 5 ans en TI — je conçois du ML de bout en bout, des pipelines de données et des backends propulsés par l'IA, des modèles de deep learning aux applications connectées en temps réel.",
+      en: "Python developer with 5+ years in enterprise IT. I have administered Microsoft 365 and Windows environments, I automate repetitive work, and I build AI-powered products that run in production.",
+      fr: "Développeur Python avec plus de 5 ans en TI d'entreprise. J'ai administré des environnements Microsoft 365 et Windows, j'automatise le travail répétitif et je bâtis des produits propulsés par l'IA qui tournent en production.",
     },
     rotatingRoles: [
       { en: "Python Developer", fr: "Développeur Python" },
+      { en: "Systems Administrator", fr: "Administrateur de systèmes" },
+      { en: "AI & Automation Developer", fr: "Développeur IA et automatisation" },
       { en: "Full-Stack Developer", fr: "Développeur Full-Stack" },
       { en: "Machine Learning Engineer", fr: "Ingénieur Machine Learning" },
       { en: "Data Scientist", fr: "Data Scientist" },
-      { en: "Generative AI Builder", fr: "Créateur d'IA générative" },
       { en: "Data Engineer", fr: "Ingénieur de données" },
     ],
     ctaPrimary: { en: "View Projects", fr: "Voir les projets" },
@@ -48,19 +50,44 @@ export const site: SiteContent = {
   about: {
     heading: { en: "From notebook to production", fr: "Du notebook à la production" },
     body: {
-        en: "I'm a Python developer who builds complete systems end-to-end — data pipelines, Python and API services, and the web and mobile interfaces on top of them with React/TypeScript and Expo/React Native — along with the automation that keeps everything running in production. That delivery focus is backed by 5+ years in IT, including an IT Operations foundation covering monitoring, log analysis, testing, security basics, documentation and deployment. My flagship freelance project is an AI trading prototype combining data pipelines, anomaly detection and deep learning, and I'm currently shipping JD Market, a live full-stack SaaS. I work fluently in French and professional English across Québec teams.",
-        fr: "Je suis un développeur Python qui construit des systèmes complets de bout en bout — pipelines de données, services Python et API, et les interfaces web et mobiles qui s'appuient dessus avec React/TypeScript et Expo/React Native — ainsi que l'automatisation qui maintient le tout en production. Cette orientation livraison repose sur plus de 5 ans en TI, dont un socle en Opérations TI couvrant la surveillance, l'analyse de journaux, les tests, les bases de la sécurité, la documentation et le déploiement. Mon projet phare en freelance est un prototype de trading IA mêlant pipelines de données, détection d'anomalies et apprentissage profond, et je livre actuellement JD Market, un SaaS full-stack en production. Je travaille couramment en français et en anglais professionnel au sein d'équipes québécoises."
-      },
+      en: "I work where IT operations, automation and AI meet. For more than five years at Gildan, I supported critical services and administered Microsoft 365, Windows Server, Active Directory and VMware, and I automated recurring tasks with Python and PowerShell. On my own projects, I build complete products: data pipelines, Python services, and web and mobile apps. JD Market, my marketplace alert service, is live on the web, the App Store and Google Play. TripChecker, my app for rideshare drivers, is in closed testing. I use AI coding assistants every day, backed by automated tests and human validation. I work fluently in French and professionally in English.",
+      fr: "Je travaille là où les opérations TI, l'automatisation et l'IA se rencontrent. Pendant plus de cinq ans chez Gildan, j'ai soutenu des services critiques, administré Microsoft 365, Windows Server, Active Directory et VMware, et automatisé des tâches récurrentes en Python et PowerShell. Dans mes propres projets, je bâtis des produits complets : pipelines de données, services Python, applications web et mobiles. JD Market, mon service d'alertes d'annonces, est en ligne sur le web, l'App Store et Google Play. TripChecker, mon application pour chauffeurs, est en test fermé. J'utilise chaque jour des assistants de code IA, appuyés par des tests automatisés et une validation humaine. Je travaille couramment en français et en anglais professionnel.",
+    },
   },
 
   stats: [
     { label: { en: "Years in IT", fr: "Années en TI" }, value: "5+" },
-    { label: { en: "Projects", fr: "Projets" }, value: "6" },
-    { label: { en: "Core skill areas", fr: "Domaines clés" }, value: "3" },
-    { label: { en: "Certifications", fr: "Certifications" }, value: "4" },
+    { label: { en: "Projects", fr: "Projets" }, value: "12" },
+    { label: { en: "Core skill areas", fr: "Domaines clés" }, value: "4" },
+    { label: { en: "Certifications earned", fr: "Certifications obtenues" }, value: "3" },
   ],
 
   skillGroups: [
+    {
+      name: {
+        en: "Microsoft 365, Azure & Systems",
+        fr: "Microsoft 365, Azure & Systèmes",
+      },
+      icon: "cloud",
+      blurb: {
+        en: "Keeping enterprise services running and access under control: users, groups, licences and permissions, with PowerShell for everything repetitive. Grounded in my years at Gildan and extended in my Microsoft 365 lab.",
+        fr: "Garder les services d'entreprise en marche et les accès sous contrôle : utilisateurs, groupes, licences et permissions, avec PowerShell pour tout ce qui se répète. Une base acquise chez Gildan, approfondie dans mon labo Microsoft 365.",
+      },
+      skills: [
+        "Microsoft 365",
+        "Entra ID",
+        "Exchange Online",
+        "SharePoint Online",
+        "PowerShell",
+        "Microsoft Graph",
+        "Active Directory",
+        "Windows Server",
+        "VMware",
+        "DNS / DHCP",
+        "VPN",
+        "Azure",
+      ],
+    },
     {
       name: {
         en: "Data Science & ML",
@@ -113,19 +140,22 @@ export const site: SiteContent = {
         "OpenAI",
         "Claude",
         "Gemini",
+        "AI agents / MCP",
+        "RAG",
+        "Claude Code",
         "Prompt engineering",
         "Streamlit"
       ]
     },
     {
       name: {
-        en: "Data, DevOps & Systems",
-        fr: "Données, DevOps & Systèmes"
+        en: "Data & DevOps",
+        fr: "Données & DevOps"
       },
       icon: "database",
       blurb: {
-        en: "Moving data and code into production safely: SQL and warehouses, tested and containerized services, infrastructure-as-code, and the operations background to keep them running on Linux, Windows Server and the cloud.",
-        fr: "Amener données et code en production de façon sûre : SQL et entrepôts de données, services testés et conteneurisés, infrastructure-as-code, et le bagage opérationnel pour les maintenir sur Linux, Windows Server et le cloud."
+        en: "Moving data and code into production safely: SQL and warehouses, tested and containerized services, infrastructure-as-code, and CI/CD.",
+        fr: "Amener données et code en production de façon sûre : SQL et entrepôts de données, services testés et conteneurisés, infrastructure-as-code et CI/CD."
       },
       skills: [
         "SQL",
@@ -137,18 +167,227 @@ export const site: SiteContent = {
         "pytest",
         "Docker",
         "Terraform",
+        "GitHub Actions",
         "Linux / Unix",
-        "Windows Server",
-        "Azure / AWS"
+        "AWS"
       ]
     }
   ],
 
   projects: [
     {
+      id: "jd-market-v2",
+      name: "JD Market",
+      category: "flagship",
+      status: "production",
+      featured: true,
+      accent: "purple",
+      period: "2025 — Present",
+      role: {
+        en: "Founder · Full-Stack Developer, Web & Mobile",
+        fr: "Fondateur · Développeur full-stack, web et mobile",
+      },
+      tagline: {
+        en: "A live alert service that watches five marketplaces, scores new listings with AI and notifies you on your phone or Telegram.",
+        fr: "Un service d'alertes en production qui surveille cinq sites d'annonces, évalue les nouvelles annonces avec l'IA et vous avertit sur votre téléphone ou Telegram.",
+      },
+      summary: {
+        en: "JD Market runs saved searches on Facebook Marketplace, Craigslist, OfferUp, Kijiji and Gumtree, filters and scores new listings with AI against each user's rules, then sends the matches by push notification or Telegram. I designed and operate the whole product: website, iPhone and Android apps, backend, subscriptions and deployment. The apps are available on the App Store and Google Play, and the website in five languages.",
+        fr: "JD Market exécute des recherches enregistrées sur Facebook Marketplace, Craigslist, OfferUp, Kijiji et Gumtree, filtre et évalue les nouvelles annonces avec l'IA selon les règles de chaque utilisateur, puis envoie les résultats par notification ou Telegram. J'ai conçu et j'exploite tout le produit : site web, applications iPhone et Android, backend, abonnements et déploiement. Les applications sont offertes sur l'App Store et Google Play, et le site en cinq langues.",
+      },
+      problem: {
+        en: "On fast-moving marketplaces, the best deals disappear within minutes — by the time a buyer notices a relevant listing and evaluates it, the seller is already gone. Manually refreshing search pages is slow, noisy, and impossible to keep up around the clock.",
+        fr: "Sur des marketplaces qui bougent vite, les meilleures aubaines disparaissent en quelques minutes — le temps qu'un acheteur repère une annonce pertinente et l'évalue, le vendeur a déjà répondu à quelqu'un d'autre. Rafraîchir manuellement les pages de recherche est lent, bruyant et impossible à tenir en continu."
+      },
+      approach: {
+        en: "I separated the product into clear parts: a Django gateway for accounts, billing and public pages, FastAPI services for the mobile app, a scheduler that runs the saved searches, workers that collect the listings, and a rules service that scores them and sends alerts. Users describe what they want in plain language and choose how strict the AI filter should be. I build with AI coding assistance, backed by an automated test suite.",
+        fr: "J'ai séparé le produit en parties claires : une passerelle Django pour les comptes, la facturation et les pages publiques, des services FastAPI pour l'application mobile, un planificateur qui lance les recherches enregistrées, des workers qui recueillent les annonces et un service de règles qui les évalue et envoie les alertes. L'utilisateur décrit ce qu'il cherche en langage courant et choisit la sévérité du filtre IA. Je développe avec l'aide d'assistants de code IA, appuyés par une suite de tests automatisés.",
+      },
+      architecture: {
+        en: "Django gateway, FastAPI services, scheduler, job queue and workers, with PostgreSQL for storage and Redis for queues and caching. The mobile app is one Expo/React Native codebase for iPhone and Android, with push notifications and in-app subscriptions. Everything runs under Docker Compose behind nginx, with health checks, database backups, pytest and GitHub Actions.",
+        fr: "Passerelle Django, services FastAPI, planificateur, file de tâches et workers, avec PostgreSQL pour le stockage et Redis pour les files et le cache. L'application mobile est une seule base de code Expo/React Native pour iPhone et Android, avec notifications et abonnements intégrés. Le tout tourne sous Docker Compose derrière nginx, avec contrôles de santé, sauvegardes de base de données, pytest et GitHub Actions.",
+      },
+      outcome: {
+        en: "JD Market is live at jdmarket.cc, on the App Store since June 2026 and on Google Play. It covers the full lifecycle: architecture, development, store releases, subscriptions, monitoring and support.",
+        fr: "JD Market est en ligne sur jdmarket.cc, sur l'App Store depuis juin 2026 et sur Google Play. Le projet couvre tout le cycle de vie : architecture, développement, publication en magasin, abonnements, surveillance et soutien.",
+      },
+      recruiterPitch: {
+        en: "A real product in production that I run end to end: Python backend, web and mobile apps, AI scoring, payments, deployment and day-to-day operations.",
+        fr: "Un vrai produit en production que je mène de bout en bout : backend Python, applications web et mobiles, évaluation par IA, paiements, déploiement et exploitation au quotidien.",
+      },
+      techStack: [
+        "Python",
+        "Django",
+        "FastAPI",
+        "PostgreSQL",
+        "Redis",
+        "Docker",
+        "Docker Compose",
+        "nginx",
+        "React",
+        "TypeScript",
+        "Vite",
+        "Expo",
+        "React Native",
+        "pytest",
+        "GitHub Actions"
+      ],
+      skillsShown: {
+        en: [
+          "Full-stack product ownership (web + mobile)",
+          "Service-oriented backend design (Django + FastAPI)",
+          "Job orchestration with scheduler/worker, PostgreSQL and Redis",
+          "AI-based scoring and rule matching",
+          "Real-time alerts and push notifications",
+          "Scraping and data ingestion pipelines",
+          "React/TypeScript and Expo/React Native development",
+          "Containerization, health checks, and structured logging",
+          "Testing with pytest and CI/CD with GitHub Actions",
+          "Deployment with Docker Compose, nginx, and deployment docs"
+        ],
+        fr: [
+          "Appropriation produit full-stack (web + mobile)",
+          "Conception backend orientée services (Django + FastAPI)",
+          "Orchestration de tâches avec scheduler/worker, PostgreSQL et Redis",
+          "Scoring par IA et correspondance de règles",
+          "Alertes en temps réel et notifications push",
+          "Pipelines de scraping et d'ingestion de données",
+          "Développement React/TypeScript et Expo/React Native",
+          "Conteneurisation, health checks et journalisation structurée",
+          "Tests avec pytest et CI/CD avec GitHub Actions",
+          "Déploiement avec Docker Compose, nginx et documentation de déploiement"
+        ]
+      },
+      features: {
+        en: [
+          "Saved searches on Facebook Marketplace, Craigslist, OfferUp, Kijiji and Gumtree",
+          "AI scoring of each listing against user-defined rules",
+          "Saved search rules with configurable criteria",
+          "iPhone and Android push notifications, plus Telegram alerts",
+          "Price limit for each model in the same search",
+          "Subscriptions on the web and in the apps"
+        ],
+        fr: [
+          "Recherches enregistrées sur Facebook Marketplace, Craigslist, OfferUp, Kijiji et Gumtree",
+          "Scoring par IA de chaque annonce selon des règles définies par l'utilisateur",
+          "Règles de recherche enregistrées avec critères configurables",
+          "Notifications iPhone et Android, plus alertes Telegram",
+          "Prix maximum par modèle dans une même recherche",
+          "Abonnements sur le web et dans les applications"
+        ]
+      },
+      highlights: {
+        en: [
+          "Live on the web, the App Store and Google Play",
+          "End-to-end pipeline: ingest → AI score → rule match → alert",
+          "One Expo/React Native codebase for iPhone and Android",
+          "Service-oriented backend (Django gateway + FastAPI services) with scheduler/worker",
+          "Dockerized with health checks, structured logs, pytest, and GitHub Actions CI"
+        ],
+        fr: [
+          "En ligne sur le web, l'App Store et Google Play",
+          "Pipeline de bout en bout : ingestion → scoring IA → correspondance de règles → alerte",
+          "Une seule base de code Expo/React Native pour iPhone et Android",
+          "Backend orienté services (passerelle Django + services FastAPI) avec scheduler/worker",
+          "Conteneurisé avec health checks, logs structurés, pytest et CI GitHub Actions"
+        ]
+      },
+      metrics: [],
+      pipeline: [
+        {
+          label: {
+            en: "Scrape & ingest",
+            fr: "Scraping et ingestion"
+          },
+          desc: {
+            en: "The scheduler runs each saved search on its plan's schedule and workers collect the new listings.",
+            fr: "Le planificateur lance chaque recherche selon l'horaire du forfait et les workers recueillent les nouvelles annonces."
+          }
+        },
+        {
+          label: {
+            en: "AI scoring",
+            fr: "Scoring par IA"
+          },
+          desc: {
+            en: "Each new listing is scored by AI to estimate how well it matches what the user is looking for.",
+            fr: "Chaque nouvelle annonce est évaluée par l'IA pour estimer son adéquation avec ce que recherche l'utilisateur."
+          }
+        },
+        {
+          label: {
+            en: "Rules & alerts",
+            fr: "Règles et alertes"
+          },
+          desc: {
+            en: "Scores are matched against each user's saved rules; listings that clear the threshold trigger a push or Telegram alert.",
+            fr: "Les scores sont confrontés aux règles enregistrées de chaque utilisateur ; les annonces qui dépassent le seuil déclenchent une notification ou une alerte Telegram."
+          }
+        },
+        {
+          label: {
+            en: "Web & mobile",
+            fr: "Web et mobile"
+          },
+          desc: {
+            en: "Users sign up on the web or in the app, then manage searches, rules and alerts in the iPhone and Android app.",
+            fr: "Les utilisateurs s'inscrivent sur le web ou dans l'application, puis gèrent recherches, règles et alertes dans l'application iPhone et Android."
+          }
+        },
+        {
+          label: {
+            en: "Backend services",
+            fr: "Services backend"
+          },
+          desc: {
+            en: "A Django API gateway fronts FastAPI data and scoring services, backed by PostgreSQL and Redis for persistence, queues, and caching.",
+            fr: "Une passerelle d'API Django pilote les services de données et de scoring FastAPI, appuyés par PostgreSQL et Redis pour la persistance, les files et le cache."
+          }
+        },
+        {
+          label: {
+            en: "Deploy & CI",
+            fr: "Déploiement et CI"
+          },
+          desc: {
+            en: "Everything runs under Docker Compose with nginx, health checks, and structured logs, tested with pytest and shipped through GitHub Actions.",
+            fr: "Tout s'exécute sous Docker Compose avec nginx, health checks et logs structurés, testé avec pytest et déployé via GitHub Actions."
+          }
+        }
+      ],
+      links: [
+        {
+          label: "jdmarket.cc",
+          href: "https://jdmarket.cc",
+          kind: "demo"
+        },
+        {
+          label: "App Store",
+          href: "https://apps.apple.com/ca/app/id6779777748",
+          kind: "external"
+        },
+        {
+          label: "Google Play",
+          href: "https://play.google.com/store/apps/details?id=cc.jdmarket.cloud",
+          kind: "external"
+        }
+      ],
+      shots: [
+        { src: "/projects/jdmarket-watch.webp", width: 540, height: 1169, alt: { en: "JD Market app: create a watch", fr: "Application JD Market : créer une recherche" } },
+        { src: "/projects/jdmarket-ai-filter.webp", width: 540, height: 1169, alt: { en: "JD Market app: AI filter in plain language", fr: "Application JD Market : filtre IA en langage courant" } },
+        { src: "/projects/jdmarket-watches.webp", width: 540, height: 1169, alt: { en: "JD Market app: active watches", fr: "Application JD Market : recherches actives" } }
+      ],
+      privateCode: true
+    },
+
+    m365Lab,
+
+    tripChecker,
+
+    {
       id: "forex-algo-trader",
       name: "AI Trading System",
-      category: "flagship",
+      category: "ml",
       status: "prototype",
       featured: true,
       accent: "cyan",
@@ -314,7 +553,6 @@ export const site: SiteContent = {
           }
         }
       ],
-      repoPath: "Forex_algo/code",
       links: [
         {
           label: "GitHub",
@@ -324,430 +562,9 @@ export const site: SiteContent = {
       ]
     },
 
-    {
-      id: "jd-market-v2",
-      name: "JD Market v2",
-      category: "fullstack",
-      status: "production",
-      featured: true,
-      accent: "purple",
-      period: "2025 — Present",
-      role: {
-        en: "Full-Stack Python Developer · Web & Mobile",
-        fr: "Développeur full-stack Python · Web & Mobile"
-      },
-      tagline: {
-        en: "A live marketplace-monitoring SaaS that scores new listings with AI and alerts you in seconds — so you reach the seller first.",
-        fr: "Un SaaS de veille de marketplace en production qui évalue les nouvelles annonces avec l'IA et vous alerte en quelques secondes — pour contacter le vendeur en premier."
-      },
-      summary: {
-        en: "JD Market is a solo-built, production SaaS (live at jdmarket.cc) that continuously watches Facebook Marketplace, scores each new listing with AI against the user's rules, and pushes instant alerts (e.g. Telegram) so the user can act before anyone else. It spans a Django API gateway, FastAPI services, a scheduler/worker for orchestration, scraping and storage helpers, a local desktop agent, a React/TypeScript web app, and an Expo/React Native mobile app — all containerized and shipped through Docker Compose and GitHub Actions.",
-        fr: "JD Market est un SaaS en production conçu en solo (en ligne sur jdmarket.cc) qui surveille en continu Facebook Marketplace, évalue chaque nouvelle annonce avec l'IA selon les règles de l'utilisateur et envoie des alertes instantanées (ex. Telegram) afin d'agir avant tout le monde. Il réunit une passerelle d'API Django, des services FastAPI, un scheduler/worker d'orchestration, des utilitaires de scraping et de stockage, un agent local de bureau, une application web React/TypeScript et une application mobile Expo/React Native — le tout conteneurisé et déployé via Docker Compose et GitHub Actions."
-      },
-      problem: {
-        en: "On fast-moving marketplaces, the best deals disappear within minutes — by the time a buyer notices a relevant listing and evaluates it, the seller is already gone. Manually refreshing search pages is slow, noisy, and impossible to keep up around the clock.",
-        fr: "Sur des marketplaces qui bougent vite, les meilleures aubaines disparaissent en quelques minutes — le temps qu'un acheteur repère une annonce pertinente et l'évalue, le vendeur a déjà répondu à quelqu'un d'autre. Rafraîchir manuellement les pages de recherche est lent, bruyant et impossible à tenir en continu."
-      },
-      approach: {
-        en: "I designed a research-and-monitoring platform around a clear separation of concerns: a Django gateway fronts authentication and the public API, FastAPI services handle the data and scoring workloads, and a scheduler/worker drives periodic ingestion. New listings are pulled in via scraping/storage helpers (with a local desktop agent for sources that need a real session), scored by AI, and matched against each user's saved rules. When a listing clears the threshold, the user gets an instant push notification. I built the React/TypeScript web client and contributed to the Expo/React Native mobile app so users get the same search, saved rules, alerts, and notifications on web and phone.",
-        fr: "J'ai conçu une plateforme de veille autour d'une séparation claire des responsabilités : une passerelle Django gère l'authentification et l'API publique, des services FastAPI portent les charges de données et de scoring, et un scheduler/worker pilote l'ingestion périodique. Les nouvelles annonces sont récupérées via des utilitaires de scraping/stockage (avec un agent local de bureau pour les sources nécessitant une vraie session), évaluées par l'IA, puis confrontées aux règles enregistrées de chaque utilisateur. Lorsqu'une annonce dépasse le seuil, l'utilisateur reçoit une notification instantanée. J'ai développé le client web React/TypeScript et contribué à l'application mobile Expo/React Native pour offrir la même recherche, les mêmes règles, alertes et notifications sur le web et le téléphone."
-      },
-      architecture: {
-        en: "Service-oriented backend: a Django API gateway, FastAPI data and scoring services, and a scheduler/worker for job orchestration, backed by PostgreSQL for persistence and Redis for queues and caching. Scraping and storage helpers feed the pipeline, and a local/desktop agent extends ingestion to session-bound sources. The web frontend is React + TypeScript built with Vite; the mobile app is Expo/React Native. Everything runs under Docker Compose with health checks and structured logs, tested with pytest, and deployed through GitHub Actions with deployment docs.",
-        fr: "Backend orienté services : une passerelle d'API Django, des services FastAPI de données et de scoring, et un scheduler/worker pour l'orchestration des tâches, le tout appuyé par PostgreSQL pour la persistance et Redis pour les files et le cache. Des utilitaires de scraping et de stockage alimentent le pipeline, et un agent local/de bureau étend l'ingestion aux sources liées à une session. Le frontend web est React + TypeScript bâti avec Vite ; l'application mobile est Expo/React Native. Tout s'exécute sous Docker Compose avec health checks et logs structurés, est testé avec pytest et déployé via GitHub Actions, avec une documentation de déploiement."
-      },
-      outcome: {
-        en: "JD Market is live in production at jdmarket.cc as the candidate's own product: a working end-to-end pipeline from continuous ingestion to AI scoring to second-scale alerts, delivered across both a web app and a mobile app. As a solo build it covers the full lifecycle — architecture, backend services, two frontends, containerization, CI, and deployment.",
-        fr: "JD Market est en production sur jdmarket.cc en tant que produit du candidat : un pipeline complet et fonctionnel, de l'ingestion continue au scoring par IA jusqu'aux alertes à l'échelle de la seconde, livré à la fois sur une application web et une application mobile. En tant que projet solo, il couvre tout le cycle de vie — architecture, services backend, deux frontends, conteneurisation, CI et déploiement."
-      },
-      recruiterPitch: {
-        en: "A solo developer who shipped and operates a real, live full-stack SaaS end to end: Python backend (Django + FastAPI) with job orchestration on PostgreSQL/Redis, a React/TypeScript web app, an Expo/React Native mobile app, AI-based scoring, and a Dockerized deployment with CI. JD Market shows ownership across the entire stack — from architecture and data pipelines to two production clients and DevOps.",
-        fr: "Un développeur solo qui a livré et opère un véritable SaaS full-stack en production, de bout en bout : backend Python (Django + FastAPI) avec orchestration de tâches sur PostgreSQL/Redis, application web React/TypeScript, application mobile Expo/React Native, scoring par IA et déploiement conteneurisé avec CI. JD Market démontre une appropriation de toute la stack — de l'architecture et des pipelines de données jusqu'à deux clients en production et au DevOps."
-      },
-      techStack: [
-        "Python",
-        "Django",
-        "FastAPI",
-        "PostgreSQL",
-        "Redis",
-        "Docker",
-        "Docker Compose",
-        "nginx",
-        "React",
-        "TypeScript",
-        "Vite",
-        "Expo",
-        "React Native",
-        "pytest",
-        "GitHub Actions"
-      ],
-      skillsShown: {
-        en: [
-          "Full-stack product ownership (web + mobile)",
-          "Service-oriented backend design (Django + FastAPI)",
-          "Job orchestration with scheduler/worker, PostgreSQL and Redis",
-          "AI-based scoring and rule matching",
-          "Real-time alerts and push notifications",
-          "Scraping and data ingestion pipelines",
-          "React/TypeScript and Expo/React Native development",
-          "Containerization, health checks, and structured logging",
-          "Testing with pytest and CI/CD with GitHub Actions",
-          "Deployment with Docker Compose, nginx, and deployment docs"
-        ],
-        fr: [
-          "Appropriation produit full-stack (web + mobile)",
-          "Conception backend orientée services (Django + FastAPI)",
-          "Orchestration de tâches avec scheduler/worker, PostgreSQL et Redis",
-          "Scoring par IA et correspondance de règles",
-          "Alertes en temps réel et notifications push",
-          "Pipelines de scraping et d'ingestion de données",
-          "Développement React/TypeScript et Expo/React Native",
-          "Conteneurisation, health checks et journalisation structurée",
-          "Tests avec pytest et CI/CD avec GitHub Actions",
-          "Déploiement avec Docker Compose, nginx et documentation de déploiement"
-        ]
-      },
-      features: {
-        en: [
-          "Continuous monitoring of new Facebook Marketplace listings",
-          "AI scoring of each listing against user-defined rules",
-          "Saved search rules with configurable criteria",
-          "Instant alerts via channels such as Telegram",
-          "Web app and mobile app with shared search, rules, alerts, and notifications",
-          "Local/desktop agent for session-bound ingestion sources"
-        ],
-        fr: [
-          "Surveillance continue des nouvelles annonces Facebook Marketplace",
-          "Scoring par IA de chaque annonce selon des règles définies par l'utilisateur",
-          "Règles de recherche enregistrées avec critères configurables",
-          "Alertes instantanées via des canaux comme Telegram",
-          "Application web et mobile partageant recherche, règles, alertes et notifications",
-          "Agent local/de bureau pour les sources d'ingestion liées à une session"
-        ]
-      },
-      highlights: {
-        en: [
-          "Live, solo-built SaaS running in production at jdmarket.cc",
-          "End-to-end pipeline: ingest → AI score → rule match → second-scale alert",
-          "Two production clients: React/TypeScript web and Expo/React Native mobile",
-          "Service-oriented backend (Django gateway + FastAPI services) with scheduler/worker",
-          "Dockerized with health checks, structured logs, pytest, and GitHub Actions CI"
-        ],
-        fr: [
-          "SaaS en production, conçu en solo, en ligne sur jdmarket.cc",
-          "Pipeline de bout en bout : ingestion → scoring IA → correspondance de règles → alerte en quelques secondes",
-          "Deux clients en production : web React/TypeScript et mobile Expo/React Native",
-          "Backend orienté services (passerelle Django + services FastAPI) avec scheduler/worker",
-          "Conteneurisé avec health checks, logs structurés, pytest et CI GitHub Actions"
-        ]
-      },
-      metrics: [],
-      pipeline: [
-        {
-          label: {
-            en: "Scrape & ingest",
-            fr: "Scraping et ingestion"
-          },
-          desc: {
-            en: "The scheduler/worker periodically pulls new Marketplace listings through scraping and storage helpers, with a local/desktop agent handling session-bound sources.",
-            fr: "Le scheduler/worker récupère périodiquement les nouvelles annonces de Marketplace via les utilitaires de scraping et de stockage, un agent local/de bureau gérant les sources liées à une session."
-          }
-        },
-        {
-          label: {
-            en: "AI scoring",
-            fr: "Scoring par IA"
-          },
-          desc: {
-            en: "Each new listing is scored by AI to estimate how well it matches what the user is looking for.",
-            fr: "Chaque nouvelle annonce est évaluée par l'IA pour estimer son adéquation avec ce que recherche l'utilisateur."
-          }
-        },
-        {
-          label: {
-            en: "Rules & alerts",
-            fr: "Règles et alertes"
-          },
-          desc: {
-            en: "Scores are matched against each user's saved rules; listings that clear the threshold trigger instant alerts (e.g. Telegram) within seconds.",
-            fr: "Les scores sont confrontés aux règles enregistrées de chaque utilisateur ; les annonces qui dépassent le seuil déclenchent des alertes instantanées (ex. Telegram) en quelques secondes."
-          }
-        },
-        {
-          label: {
-            en: "Web & mobile",
-            fr: "Web et mobile"
-          },
-          desc: {
-            en: "Users manage search, saved rules, alerts, and notifications through a React/TypeScript web app and an Expo/React Native mobile app.",
-            fr: "Les utilisateurs gèrent la recherche, les règles enregistrées, les alertes et les notifications via une application web React/TypeScript et une application mobile Expo/React Native."
-          }
-        },
-        {
-          label: {
-            en: "Backend services",
-            fr: "Services backend"
-          },
-          desc: {
-            en: "A Django API gateway fronts FastAPI data and scoring services, backed by PostgreSQL and Redis for persistence, queues, and caching.",
-            fr: "Une passerelle d'API Django pilote les services de données et de scoring FastAPI, appuyés par PostgreSQL et Redis pour la persistance, les files et le cache."
-          }
-        },
-        {
-          label: {
-            en: "Deploy & CI",
-            fr: "Déploiement et CI"
-          },
-          desc: {
-            en: "Everything runs under Docker Compose with nginx, health checks, and structured logs, tested with pytest and shipped through GitHub Actions.",
-            fr: "Tout s'exécute sous Docker Compose avec nginx, health checks et logs structurés, testé avec pytest et déployé via GitHub Actions."
-          }
-        }
-      ],
-      repoPath: "jd-market",
-      links: [
-        {
-          label: "Live site",
-          href: "https://jdmarket.cc",
-          kind: "demo"
-        }
-      ]
-    },
+    lotline,
 
-    {
-      id: "amazon-nlp-reviews",
-      name: "Amazon NLP Reviews",
-      category: "nlp",
-      status: "prototype",
-      featured: true,
-      accent: "pink",
-      period: "2023",
-      role: {
-        en: "Python Developer / NLP",
-        fr: "Développeur Python / NLP"
-      },
-      tagline: {
-        en: "An NLP-driven product recommender built on Amazon review sentiment.",
-        fr: "Un recommandeur de produits piloté par NLP, basé sur le sentiment des avis Amazon.",
-      },
-      summary: {
-        en: "A Flask and SQLAlchemy web application that recommends Amazon products using NLP over customer reviews. It implements an end-to-end pipeline covering data collection, cleaning, and language filtering with NLTK, sentiment analysis using both VADER and a pretrained RoBERTa transformer, and a recommendation layer that surfaces products based on the resulting sentiment signals.",
-        fr: "Une application web Flask et SQLAlchemy qui recommande des produits Amazon via le NLP appliqué aux avis clients. Elle met en œuvre un pipeline de bout en bout : collecte, nettoyage et filtrage par langue avec NLTK, analyse de sentiment avec VADER et un transformer RoBERTa pré-entraîné, et une couche de recommandation qui met en avant les produits selon les signaux de sentiment obtenus.",
-      },
-      problem: {
-        en: "Raw Amazon reviews are noisy, multilingual, and unstructured, making it hard to turn customer opinion into a reliable signal for recommending products.",
-        fr: "Les avis Amazon bruts sont bruités, multilingues et non structurés, ce qui rend difficile la transformation de l'opinion client en un signal fiable pour recommander des produits.",
-      },
-      approach: {
-        en: "Built a full NLP pipeline: collected review data, cleaned and normalized it, and filtered by language using NLTK. Applied VADER for rule-based sentiment scoring alongside a pretrained RoBERTa transformer for deeper classification, then used the combined signals to drive recommendations. Wrapped the system in a Flask web app with SQLAlchemy persistence.",
-        fr: "Construction d'un pipeline NLP complet : collecte des avis, nettoyage et normalisation, filtrage par langue avec NLTK. Application de VADER pour un score de sentiment à base de règles, en parallèle d'un transformer RoBERTa pré-entraîné pour une classification plus fine, puis utilisation des signaux combinés pour piloter les recommandations. Le tout encapsulé dans une application Flask avec persistance SQLAlchemy.",
-      },
-      architecture: {
-        en: "A Flask web layer with SQLAlchemy-backed persistence sits on top of an NLP pipeline: data collection feeds cleaning and NLTK language filtering, which feeds dual sentiment analysis (VADER and pretrained RoBERTa), whose outputs drive the recommendation logic.",
-        fr: "Une couche web Flask avec persistance SQLAlchemy repose sur un pipeline NLP : la collecte alimente le nettoyage et le filtrage de langue NLTK, qui alimentent une double analyse de sentiment (VADER et RoBERTa pré-entraîné), dont les sorties pilotent la logique de recommandation.",
-      },
-      outcome: {
-        en: "A working web application that ingests and processes Amazon reviews, scores sentiment with both lexicon-based and transformer-based methods, and recommends products based on aggregated sentiment.",
-        fr: "Une application web fonctionnelle qui ingère et traite les avis Amazon, évalue le sentiment par méthodes lexicales et par transformer, et recommande des produits selon le sentiment agrégé.",
-      },
-      recruiterPitch: {
-        en: "Shows hands-on NLP skills end to end — a sentiment-driven recommendation system integrating both classic (VADER) and modern transformer (RoBERTa) techniques inside a real web application.",
-        fr: "Montre des compétences NLP concrètes de bout en bout — un système de recommandation piloté par le sentiment intégrant techniques classiques (VADER) et modernes (RoBERTa) dans une vraie application web.",
-      },
-      pipeline: [
-        {
-          label: { en: "Collect", fr: "Collecte" },
-          desc: { en: "Amazon review data", fr: "Données d'avis Amazon" },
-        },
-        {
-          label: { en: "Clean & Filter", fr: "Nettoyage & Filtrage" },
-          desc: { en: "NLTK language filtering", fr: "Filtrage de langue NLTK" },
-        },
-        {
-          label: { en: "Sentiment", fr: "Sentiment" },
-          desc: { en: "VADER + pretrained RoBERTa", fr: "VADER + RoBERTa pré-entraîné" },
-        },
-        {
-          label: { en: "Recommend", fr: "Recommandation" },
-          desc: { en: "Sentiment-driven ranking", fr: "Classement piloté par le sentiment" },
-        },
-        {
-          label: { en: "Serve", fr: "Service" },
-          desc: { en: "Flask + SQLAlchemy app", fr: "Application Flask + SQLAlchemy" },
-        },
-      ],
-      techStack: ["Python", "Flask", "SQLAlchemy", "NLTK", "VADER", "RoBERTa", "Hugging Face Transformers"],
-      skillsShown: {
-        en: ["NLP pipeline development", "Sentiment analysis", "Transformer models", "Recommendation systems", "Data collection & cleaning", "Language filtering", "Flask web development", "SQLAlchemy / ORM"],
-        fr: ["Développement de pipeline NLP", "Analyse de sentiment", "Modèles transformer", "Systèmes de recommandation", "Collecte & nettoyage de données", "Filtrage par langue", "Développement web Flask", "SQLAlchemy / ORM"],
-      },
-      features: {
-        en: [
-          "End-to-end data collection and cleaning pipeline",
-          "Language filtering with NLTK",
-          "VADER lexicon-based sentiment scoring",
-          "Pretrained RoBERTa transformer sentiment analysis",
-          "Product recommendations driven by sentiment signals",
-          "Flask web app with SQLAlchemy persistence",
-        ],
-        fr: [
-          "Pipeline de collecte et de nettoyage de bout en bout",
-          "Filtrage par langue avec NLTK",
-          "Score de sentiment lexical avec VADER",
-          "Analyse de sentiment par transformer RoBERTa pré-entraîné",
-          "Recommandations de produits pilotées par les signaux de sentiment",
-          "Application web Flask avec persistance SQLAlchemy",
-        ],
-      },
-      highlights: {
-        en: [
-          "Combines lexicon-based (VADER) and transformer-based (RoBERTa) sentiment analysis",
-          "Full NLP pipeline from raw review collection through cleaning and language filtering",
-          "Sentiment signals translated into a product recommendation layer",
-          "Pretrained transformer integration within a deployable Flask application",
-        ],
-        fr: [
-          "Combine l'analyse de sentiment lexicale (VADER) et par transformer (RoBERTa)",
-          "Pipeline NLP complet, de la collecte d'avis au nettoyage et filtrage de langue",
-          "Signaux de sentiment traduits en une couche de recommandation de produits",
-          "Intégration d'un transformer pré-entraîné dans une application Flask déployable",
-        ],
-      },
-      metrics: [],
-      repoPath: "Amazon NLP Reviews",
-      links: [{ label: "GitHub", href: "https://github.com/AmineHamane/Amazon-NLP-reviews", kind: "github" }],
-    },
-
-    {
-      id: "data-engineering-stack",
-      name: "Data Engineering Stack",
-      category: "data-engineering",
-      status: "coursework",
-      featured: false,
-      accent: "lime",
-      period: "2023 — 2024",
-      role: {
-        en: "Data Engineer (Hands-On)",
-        fr: "Data Engineer (pratique)"
-      },
-      tagline: {
-        en: "An end-to-end modern data-engineering stack worked through hands-on: Docker, Postgres, Terraform, Mage, BigQuery, dbt, Spark, Kafka.",
-        fr: "Une stack moderne d'ingénierie de données pratiquée à fond : Docker, Postgres, Terraform, Mage, BigQuery, dbt, Spark, Kafka.",
-      },
-      summary: {
-        en: "A hands-on working folder from the DataTalksClub Data Engineering Zoomcamp, built up with real authored artifacts: a containerized NY-taxi ingestion pipeline (Dockerfile + Python loading a parquet into PostgreSQL via SQLAlchemy) and a full Mage AI orchestration project with multiple custom pipelines wired to a live Google Cloud project — parameterized loaders with typed schemas and data-quality tests, exporters to Postgres, GCS (date-partitioned parquet via PyArrow) and BigQuery, plus monitoring charts, multi-cloud Terraform templates, and the course modules on data warehousing, dbt, Spark batch, and Kafka streaming.",
-        fr: "Un dossier de travail pratique issu du Data Engineering Zoomcamp de DataTalksClub, enrichi de vrais artefacts : un pipeline d'ingestion NY-taxi conteneurisé (Dockerfile + Python chargeant un parquet dans PostgreSQL via SQLAlchemy) et un projet d'orchestration Mage AI complet avec plusieurs pipelines personnalisés reliés à un vrai projet Google Cloud — loaders paramétrés à schémas typés et tests de qualité, exporters vers Postgres, GCS (parquet partitionné par date via PyArrow) et BigQuery, plus des graphiques de monitoring, des templates Terraform multi-cloud et les modules du cours sur l'entreposage, dbt, Spark et le streaming Kafka.",
-      },
-      problem: {
-        en: "Learn and practice the full modern data-engineering toolchain end to end: ingesting raw trip data, moving it through a data lake into a cloud warehouse, transforming it, and orchestrating the whole flow reproducibly.",
-        fr: "Apprendre et pratiquer toute la chaîne moderne d'ingénierie de données de bout en bout : ingérer des données de trajets brutes, les faire transiter par un data lake vers un entrepôt cloud, les transformer et orchestrer le tout de façon reproductible.",
-      },
-      approach: {
-        en: "Followed the Zoomcamp syllabus module by module and implemented the hands-on pieces locally: containerized a Python/Postgres ingestion pipeline, then rebuilt the same NY-taxi flow as an orchestrated Mage project with loaders, transformers, exporters, monitoring charts, and dbt integration against a real GCP project (GCS + BigQuery).",
-        fr: "Suivi du programme du Zoomcamp module par module avec implémentation locale des parties pratiques : conteneurisation d'un pipeline d'ingestion Python/Postgres, puis reconstruction du même flux NY-taxi en projet Mage orchestré avec loaders, transformers, exporters, graphiques de monitoring et intégration dbt sur un vrai projet GCP (GCS + BigQuery).",
-      },
-      architecture: {
-        en: "Two layers of authored work plus course material. A Dockerfile and ingestion script read the NY-taxi parquet and write it to a Dockerized PostgreSQL via SQLAlchemy. A docker-compose Mage + Postgres stack runs a Mage project with parameterized data loaders (typed schema + test assertions), exporters (Postgres, GCS parquet, date-partitioned parquet via PyArrow, BigQuery), dbt profiles, and run-status charts, authenticated to GCP via a service account. Multi-cloud Mage Terraform templates sit alongside, and the course supplies the BigQuery, dbt, Spark, and Kafka modules.",
-        fr: "Deux couches de travail personnel plus le matériel de cours. Un Dockerfile et un script d'ingestion lisent le parquet NY-taxi et l'écrivent dans un PostgreSQL dockerisé via SQLAlchemy. Une stack docker-compose Mage + Postgres exécute un projet Mage avec loaders paramétrés (schéma typé + assertions de test), exporters (Postgres, parquet GCS, parquet partitionné par date via PyArrow, BigQuery), profils dbt et graphiques de statut, authentifié à GCP via un compte de service. Des templates Terraform Mage multi-cloud l'accompagnent, et le cours fournit les modules BigQuery, dbt, Spark et Kafka.",
-      },
-      outcome: {
-        en: "A populated, runnable DE workspace demonstrating each pipeline stage executed hands-on — data loaded into Postgres, parquet partitioned and pushed to GCS, tables written to BigQuery — with live cloud configuration.",
-        fr: "Un espace de travail DE peuplé et exécutable démontrant chaque étape du pipeline réalisée à la main — données chargées dans Postgres, parquet partitionné et poussé vers GCS, tables écrites dans BigQuery — avec configuration cloud réelle.",
-      },
-      recruiterPitch: {
-        en: "Demonstrates hands-on fluency across the entire modern data-engineering stack — Docker, Postgres, Mage orchestration, Terraform IaC, GCS/BigQuery, dbt, Spark, and Kafka — with real cloud-connected pipelines, not just tutorial playback.",
-        fr: "Démontre une aisance pratique sur toute la stack moderne d'ingénierie de données — Docker, Postgres, orchestration Mage, IaC Terraform, GCS/BigQuery, dbt, Spark et Kafka — avec de vrais pipelines connectés au cloud, pas une simple relecture de tutoriel.",
-      },
-      pipeline: [
-        {
-          label: { en: "Ingest", fr: "Ingestion" },
-          desc: { en: "NY-taxi parquet", fr: "Parquet NY-taxi" },
-        },
-        {
-          label: { en: "Containerize", fr: "Conteneurisation" },
-          desc: { en: "Docker + PostgreSQL", fr: "Docker + PostgreSQL" },
-        },
-        {
-          label: { en: "Orchestrate", fr: "Orchestration" },
-          desc: { en: "Mage AI pipelines", fr: "Pipelines Mage AI" },
-        },
-        {
-          label: { en: "Data Lake", fr: "Data Lake" },
-          desc: { en: "GCS partitioned parquet", fr: "Parquet partitionné GCS" },
-        },
-        {
-          label: { en: "Warehouse", fr: "Entrepôt" },
-          desc: { en: "BigQuery + dbt", fr: "BigQuery + dbt" },
-        },
-        {
-          label: { en: "Process", fr: "Traitement" },
-          desc: { en: "Spark batch + Kafka", fr: "Spark batch + Kafka" },
-        },
-      ],
-      techStack: [
-        "Docker", "docker-compose", "PostgreSQL", "Python", "SQLAlchemy", "PyArrow", "Mage AI",
-        "Terraform", "Google Cloud", "BigQuery", "dbt", "Apache Spark", "Apache Kafka", "SQL",
-      ],
-      skillsShown: {
-        en: [
-          "Containerization with Docker & docker-compose", "Data ingestion pipelines (batch load to RDB)",
-          "Relational databases (PostgreSQL) & SQL", "Workflow orchestration with Mage AI",
-          "Parameterized pipelines with typed schemas", "Data-quality testing inside pipelines",
-          "Cloud data-lake patterns (GCS, partitioned parquet)", "Cloud data warehousing (BigQuery)",
-          "Analytics engineering with dbt", "Infrastructure as Code with Terraform",
-          "Batch processing with Apache Spark", "Stream processing with Kafka",
-        ],
-        fr: [
-          "Conteneurisation avec Docker & docker-compose", "Pipelines d'ingestion (chargement batch vers BDR)",
-          "Bases relationnelles (PostgreSQL) & SQL", "Orchestration de workflows avec Mage AI",
-          "Pipelines paramétrés à schémas typés", "Tests de qualité de données dans les pipelines",
-          "Patterns de data lake cloud (GCS, parquet partitionné)", "Entreposage cloud (BigQuery)",
-          "Analytics engineering avec dbt", "Infrastructure as Code avec Terraform",
-          "Traitement batch avec Apache Spark", "Traitement de flux avec Kafka",
-        ],
-      },
-      features: {
-        en: [
-          "Dockerized NY-taxi ingestion: read parquet → SQLAlchemy → PostgreSQL",
-          "docker-compose Mage + Postgres development stack",
-          "Mage data loader fetching gzip CSV with typed schema and assertions",
-          "Mage exporters to Postgres, GCS parquet, partitioned parquet, and BigQuery",
-          "Monitoring charts over completed vs failed pipeline runs",
-          "dbt integration (profiles + analytics project with models, macros, seeds, snapshots)",
-          "Multi-cloud Terraform templates (AWS, AWS-EKS, Azure, GCP, DigitalOcean)",
-        ],
-        fr: [
-          "Ingestion NY-taxi dockerisée : lecture parquet → SQLAlchemy → PostgreSQL",
-          "Stack de développement docker-compose Mage + Postgres",
-          "Loader Mage récupérant un CSV gzip avec schéma typé et assertions",
-          "Exporters Mage vers Postgres, parquet GCS, parquet partitionné et BigQuery",
-          "Graphiques de monitoring des exécutions réussies vs échouées",
-          "Intégration dbt (profils + projet analytics avec modèles, macros, seeds, snapshots)",
-          "Templates Terraform multi-cloud (AWS, AWS-EKS, Azure, GCP, DigitalOcean)",
-        ],
-      },
-      highlights: {
-        en: [
-          "Real GCP integration, not just local: pipelines authenticate via a service account and write date-partitioned parquet to GCS and tables to BigQuery.",
-          "Partitioned-parquet export hand-written with PyArrow's GcsFileSystem and partition columns — data-lake partitioning beyond drag-and-drop.",
-          "Data loader defines an explicit per-column dtype map and ships test blocks asserting non-empty output and correct column types.",
-          "Same NY-taxi dataset taken through two implementations (raw Dockerized Python→Postgres, then orchestrated Mage→GCS/BigQuery).",
-        ],
-        fr: [
-          "Vraie intégration GCP, pas seulement locale : les pipelines s'authentifient via un compte de service et écrivent du parquet partitionné par date dans GCS et des tables dans BigQuery.",
-          "Export de parquet partitionné écrit à la main avec GcsFileSystem de PyArrow et des colonnes de partition — du partitionnement de data lake au-delà du glisser-déposer.",
-          "Le loader définit une carte de dtypes par colonne et embarque des tests vérifiant une sortie non vide et les bons types de colonnes.",
-          "Même jeu NY-taxi mené par deux implémentations (Python→Postgres dockerisé brut, puis Mage→GCS/BigQuery orchestré).",
-        ],
-      },
-      metrics: [
-        { label: { en: "Course modules", fr: "Modules du cours" }, value: "6" },
-        { label: { en: "Authored Mage pipelines", fr: "Pipelines Mage créés" }, value: "5+" },
-        { label: { en: "Terraform cloud targets", fr: "Cibles cloud Terraform" }, value: "5" },
-      ],
-      repoPath: "cours-data",
-      links: [{ label: "GitHub", href: "https://github.com/AmineHamane/data-engineering", kind: "github" }],
-    },
+    aiVideoStudio,
 
     {
       id: "groupe-wave",
@@ -896,18 +713,257 @@ export const site: SiteContent = {
           }
         }
       ],
-      repoPath: "",
       links: [
         {
-          label: "Client site",
+          label: "groupewave.com",
           href: "https://groupewave.com/",
           kind: "external"
         }
       ]
     },
 
+    votreTuteur,
+
+    automationToolbox,
+
+    {
+      id: "data-engineering-stack",
+      hideOnCv: true,
+      name: "Data Engineering Stack",
+      category: "data-engineering",
+      status: "coursework",
+      featured: false,
+      accent: "lime",
+      period: "2023 — 2024",
+      role: {
+        en: "Data Engineer (Hands-On)",
+        fr: "Data Engineer (pratique)"
+      },
+      tagline: {
+        en: "An end-to-end modern data-engineering stack worked through hands-on: Docker, Postgres, Terraform, Mage, BigQuery, dbt, Spark, Kafka.",
+        fr: "Une stack moderne d'ingénierie de données pratiquée à fond : Docker, Postgres, Terraform, Mage, BigQuery, dbt, Spark, Kafka.",
+      },
+      summary: {
+        en: "A hands-on working folder from the DataTalksClub Data Engineering Zoomcamp, built up with real authored artifacts: a containerized NY-taxi ingestion pipeline (Dockerfile + Python loading a parquet into PostgreSQL via SQLAlchemy) and a full Mage AI orchestration project with multiple custom pipelines wired to a live Google Cloud project — parameterized loaders with typed schemas and data-quality tests, exporters to Postgres, GCS (date-partitioned parquet via PyArrow) and BigQuery, plus monitoring charts, multi-cloud Terraform templates, and the course modules on data warehousing, dbt, Spark batch, and Kafka streaming.",
+        fr: "Un dossier de travail pratique issu du Data Engineering Zoomcamp de DataTalksClub, enrichi de vrais artefacts : un pipeline d'ingestion NY-taxi conteneurisé (Dockerfile + Python chargeant un parquet dans PostgreSQL via SQLAlchemy) et un projet d'orchestration Mage AI complet avec plusieurs pipelines personnalisés reliés à un vrai projet Google Cloud — loaders paramétrés à schémas typés et tests de qualité, exporters vers Postgres, GCS (parquet partitionné par date via PyArrow) et BigQuery, plus des graphiques de monitoring, des templates Terraform multi-cloud et les modules du cours sur l'entreposage, dbt, Spark et le streaming Kafka.",
+      },
+      problem: {
+        en: "Learn and practice the full modern data-engineering toolchain end to end: ingesting raw trip data, moving it through a data lake into a cloud warehouse, transforming it, and orchestrating the whole flow reproducibly.",
+        fr: "Apprendre et pratiquer toute la chaîne moderne d'ingénierie de données de bout en bout : ingérer des données de trajets brutes, les faire transiter par un data lake vers un entrepôt cloud, les transformer et orchestrer le tout de façon reproductible.",
+      },
+      approach: {
+        en: "Followed the Zoomcamp syllabus module by module and implemented the hands-on pieces locally: containerized a Python/Postgres ingestion pipeline, then rebuilt the same NY-taxi flow as an orchestrated Mage project with loaders, transformers, exporters, monitoring charts, and dbt integration against a real GCP project (GCS + BigQuery).",
+        fr: "Suivi du programme du Zoomcamp module par module avec implémentation locale des parties pratiques : conteneurisation d'un pipeline d'ingestion Python/Postgres, puis reconstruction du même flux NY-taxi en projet Mage orchestré avec loaders, transformers, exporters, graphiques de monitoring et intégration dbt sur un vrai projet GCP (GCS + BigQuery).",
+      },
+      architecture: {
+        en: "Two layers of authored work plus course material. A Dockerfile and ingestion script read the NY-taxi parquet and write it to a Dockerized PostgreSQL via SQLAlchemy. A docker-compose Mage + Postgres stack runs a Mage project with parameterized data loaders (typed schema + test assertions), exporters (Postgres, GCS parquet, date-partitioned parquet via PyArrow, BigQuery), dbt profiles, and run-status charts, authenticated to GCP via a service account. Multi-cloud Mage Terraform templates sit alongside, and the course supplies the BigQuery, dbt, Spark, and Kafka modules.",
+        fr: "Deux couches de travail personnel plus le matériel de cours. Un Dockerfile et un script d'ingestion lisent le parquet NY-taxi et l'écrivent dans un PostgreSQL dockerisé via SQLAlchemy. Une stack docker-compose Mage + Postgres exécute un projet Mage avec loaders paramétrés (schéma typé + assertions de test), exporters (Postgres, parquet GCS, parquet partitionné par date via PyArrow, BigQuery), profils dbt et graphiques de statut, authentifié à GCP via un compte de service. Des templates Terraform Mage multi-cloud l'accompagnent, et le cours fournit les modules BigQuery, dbt, Spark et Kafka.",
+      },
+      outcome: {
+        en: "A populated, runnable DE workspace demonstrating each pipeline stage executed hands-on — data loaded into Postgres, parquet partitioned and pushed to GCS, tables written to BigQuery — with live cloud configuration.",
+        fr: "Un espace de travail DE peuplé et exécutable démontrant chaque étape du pipeline réalisée à la main — données chargées dans Postgres, parquet partitionné et poussé vers GCS, tables écrites dans BigQuery — avec configuration cloud réelle.",
+      },
+      recruiterPitch: {
+        en: "Demonstrates hands-on fluency across the entire modern data-engineering stack — Docker, Postgres, Mage orchestration, Terraform IaC, GCS/BigQuery, dbt, Spark, and Kafka — with real cloud-connected pipelines, not just tutorial playback.",
+        fr: "Démontre une aisance pratique sur toute la stack moderne d'ingénierie de données — Docker, Postgres, orchestration Mage, IaC Terraform, GCS/BigQuery, dbt, Spark et Kafka — avec de vrais pipelines connectés au cloud, pas une simple relecture de tutoriel.",
+      },
+      pipeline: [
+        {
+          label: { en: "Ingest", fr: "Ingestion" },
+          desc: { en: "NY-taxi parquet", fr: "Parquet NY-taxi" },
+        },
+        {
+          label: { en: "Containerize", fr: "Conteneurisation" },
+          desc: { en: "Docker + PostgreSQL", fr: "Docker + PostgreSQL" },
+        },
+        {
+          label: { en: "Orchestrate", fr: "Orchestration" },
+          desc: { en: "Mage AI pipelines", fr: "Pipelines Mage AI" },
+        },
+        {
+          label: { en: "Data Lake", fr: "Data Lake" },
+          desc: { en: "GCS partitioned parquet", fr: "Parquet partitionné GCS" },
+        },
+        {
+          label: { en: "Warehouse", fr: "Entrepôt" },
+          desc: { en: "BigQuery + dbt", fr: "BigQuery + dbt" },
+        },
+        {
+          label: { en: "Process", fr: "Traitement" },
+          desc: { en: "Spark batch + Kafka", fr: "Spark batch + Kafka" },
+        },
+      ],
+      techStack: [
+        "Docker", "docker-compose", "PostgreSQL", "Python", "SQLAlchemy", "PyArrow", "Mage AI",
+        "Terraform", "Google Cloud", "BigQuery", "dbt", "Apache Spark", "Apache Kafka", "SQL",
+      ],
+      skillsShown: {
+        en: [
+          "Containerization with Docker & docker-compose", "Data ingestion pipelines (batch load to RDB)",
+          "Relational databases (PostgreSQL) & SQL", "Workflow orchestration with Mage AI",
+          "Parameterized pipelines with typed schemas", "Data-quality testing inside pipelines",
+          "Cloud data-lake patterns (GCS, partitioned parquet)", "Cloud data warehousing (BigQuery)",
+          "Analytics engineering with dbt", "Infrastructure as Code with Terraform",
+          "Batch processing with Apache Spark", "Stream processing with Kafka",
+        ],
+        fr: [
+          "Conteneurisation avec Docker & docker-compose", "Pipelines d'ingestion (chargement batch vers BDR)",
+          "Bases relationnelles (PostgreSQL) & SQL", "Orchestration de workflows avec Mage AI",
+          "Pipelines paramétrés à schémas typés", "Tests de qualité de données dans les pipelines",
+          "Patterns de data lake cloud (GCS, parquet partitionné)", "Entreposage cloud (BigQuery)",
+          "Analytics engineering avec dbt", "Infrastructure as Code avec Terraform",
+          "Traitement batch avec Apache Spark", "Traitement de flux avec Kafka",
+        ],
+      },
+      features: {
+        en: [
+          "Dockerized NY-taxi ingestion: read parquet → SQLAlchemy → PostgreSQL",
+          "docker-compose Mage + Postgres development stack",
+          "Mage data loader fetching gzip CSV with typed schema and assertions",
+          "Mage exporters to Postgres, GCS parquet, partitioned parquet, and BigQuery",
+          "Monitoring charts over completed vs failed pipeline runs",
+          "dbt integration (profiles + analytics project with models, macros, seeds, snapshots)",
+          "Multi-cloud Terraform templates (AWS, AWS-EKS, Azure, GCP, DigitalOcean)",
+        ],
+        fr: [
+          "Ingestion NY-taxi dockerisée : lecture parquet → SQLAlchemy → PostgreSQL",
+          "Stack de développement docker-compose Mage + Postgres",
+          "Loader Mage récupérant un CSV gzip avec schéma typé et assertions",
+          "Exporters Mage vers Postgres, parquet GCS, parquet partitionné et BigQuery",
+          "Graphiques de monitoring des exécutions réussies vs échouées",
+          "Intégration dbt (profils + projet analytics avec modèles, macros, seeds, snapshots)",
+          "Templates Terraform multi-cloud (AWS, AWS-EKS, Azure, GCP, DigitalOcean)",
+        ],
+      },
+      highlights: {
+        en: [
+          "Real GCP integration, not just local: pipelines authenticate via a service account and write date-partitioned parquet to GCS and tables to BigQuery.",
+          "Partitioned-parquet export hand-written with PyArrow's GcsFileSystem and partition columns — data-lake partitioning beyond drag-and-drop.",
+          "Data loader defines an explicit per-column dtype map and ships test blocks asserting non-empty output and correct column types.",
+          "Same NY-taxi dataset taken through two implementations (raw Dockerized Python→Postgres, then orchestrated Mage→GCS/BigQuery).",
+        ],
+        fr: [
+          "Vraie intégration GCP, pas seulement locale : les pipelines s'authentifient via un compte de service et écrivent du parquet partitionné par date dans GCS et des tables dans BigQuery.",
+          "Export de parquet partitionné écrit à la main avec GcsFileSystem de PyArrow et des colonnes de partition — du partitionnement de data lake au-delà du glisser-déposer.",
+          "Le loader définit une carte de dtypes par colonne et embarque des tests vérifiant une sortie non vide et les bons types de colonnes.",
+          "Même jeu NY-taxi mené par deux implémentations (Python→Postgres dockerisé brut, puis Mage→GCS/BigQuery orchestré).",
+        ],
+      },
+      metrics: [
+        { label: { en: "Course modules", fr: "Modules du cours" }, value: "6" },
+        { label: { en: "Authored Mage pipelines", fr: "Pipelines Mage créés" }, value: "5+" },
+        { label: { en: "Terraform cloud targets", fr: "Cibles cloud Terraform" }, value: "5" },
+      ],
+      links: [{ label: "GitHub", href: "https://github.com/AmineHamane/data-engineering", kind: "github" }],
+    },
+
+    {
+      id: "amazon-nlp-reviews",
+      hideOnCv: true,
+      name: "Amazon NLP Reviews",
+      category: "nlp",
+      status: "prototype",
+      featured: true,
+      accent: "pink",
+      period: "2023",
+      role: {
+        en: "Python Developer / NLP",
+        fr: "Développeur Python / NLP"
+      },
+      tagline: {
+        en: "An NLP-driven product recommender built on Amazon review sentiment.",
+        fr: "Un recommandeur de produits piloté par NLP, basé sur le sentiment des avis Amazon.",
+      },
+      summary: {
+        en: "A Flask and SQLAlchemy web application that recommends Amazon products using NLP over customer reviews. It implements an end-to-end pipeline covering data collection, cleaning, and language filtering with NLTK, sentiment analysis using both VADER and a pretrained RoBERTa transformer, and a recommendation layer that surfaces products based on the resulting sentiment signals.",
+        fr: "Une application web Flask et SQLAlchemy qui recommande des produits Amazon via le NLP appliqué aux avis clients. Elle met en œuvre un pipeline de bout en bout : collecte, nettoyage et filtrage par langue avec NLTK, analyse de sentiment avec VADER et un transformer RoBERTa pré-entraîné, et une couche de recommandation qui met en avant les produits selon les signaux de sentiment obtenus.",
+      },
+      problem: {
+        en: "Raw Amazon reviews are noisy, multilingual, and unstructured, making it hard to turn customer opinion into a reliable signal for recommending products.",
+        fr: "Les avis Amazon bruts sont bruités, multilingues et non structurés, ce qui rend difficile la transformation de l'opinion client en un signal fiable pour recommander des produits.",
+      },
+      approach: {
+        en: "Built a full NLP pipeline: collected review data, cleaned and normalized it, and filtered by language using NLTK. Applied VADER for rule-based sentiment scoring alongside a pretrained RoBERTa transformer for deeper classification, then used the combined signals to drive recommendations. Wrapped the system in a Flask web app with SQLAlchemy persistence.",
+        fr: "Construction d'un pipeline NLP complet : collecte des avis, nettoyage et normalisation, filtrage par langue avec NLTK. Application de VADER pour un score de sentiment à base de règles, en parallèle d'un transformer RoBERTa pré-entraîné pour une classification plus fine, puis utilisation des signaux combinés pour piloter les recommandations. Le tout encapsulé dans une application Flask avec persistance SQLAlchemy.",
+      },
+      architecture: {
+        en: "A Flask web layer with SQLAlchemy-backed persistence sits on top of an NLP pipeline: data collection feeds cleaning and NLTK language filtering, which feeds dual sentiment analysis (VADER and pretrained RoBERTa), whose outputs drive the recommendation logic.",
+        fr: "Une couche web Flask avec persistance SQLAlchemy repose sur un pipeline NLP : la collecte alimente le nettoyage et le filtrage de langue NLTK, qui alimentent une double analyse de sentiment (VADER et RoBERTa pré-entraîné), dont les sorties pilotent la logique de recommandation.",
+      },
+      outcome: {
+        en: "A working web application that ingests and processes Amazon reviews, scores sentiment with both lexicon-based and transformer-based methods, and recommends products based on aggregated sentiment.",
+        fr: "Une application web fonctionnelle qui ingère et traite les avis Amazon, évalue le sentiment par méthodes lexicales et par transformer, et recommande des produits selon le sentiment agrégé.",
+      },
+      recruiterPitch: {
+        en: "Shows hands-on NLP skills end to end — a sentiment-driven recommendation system integrating both classic (VADER) and modern transformer (RoBERTa) techniques inside a real web application.",
+        fr: "Montre des compétences NLP concrètes de bout en bout — un système de recommandation piloté par le sentiment intégrant techniques classiques (VADER) et modernes (RoBERTa) dans une vraie application web.",
+      },
+      pipeline: [
+        {
+          label: { en: "Collect", fr: "Collecte" },
+          desc: { en: "Amazon review data", fr: "Données d'avis Amazon" },
+        },
+        {
+          label: { en: "Clean & Filter", fr: "Nettoyage & Filtrage" },
+          desc: { en: "NLTK language filtering", fr: "Filtrage de langue NLTK" },
+        },
+        {
+          label: { en: "Sentiment", fr: "Sentiment" },
+          desc: { en: "VADER + pretrained RoBERTa", fr: "VADER + RoBERTa pré-entraîné" },
+        },
+        {
+          label: { en: "Recommend", fr: "Recommandation" },
+          desc: { en: "Sentiment-driven ranking", fr: "Classement piloté par le sentiment" },
+        },
+        {
+          label: { en: "Serve", fr: "Service" },
+          desc: { en: "Flask + SQLAlchemy app", fr: "Application Flask + SQLAlchemy" },
+        },
+      ],
+      techStack: ["Python", "Flask", "SQLAlchemy", "NLTK", "VADER", "RoBERTa", "Hugging Face Transformers"],
+      skillsShown: {
+        en: ["NLP pipeline development", "Sentiment analysis", "Transformer models", "Recommendation systems", "Data collection & cleaning", "Language filtering", "Flask web development", "SQLAlchemy / ORM"],
+        fr: ["Développement de pipeline NLP", "Analyse de sentiment", "Modèles transformer", "Systèmes de recommandation", "Collecte & nettoyage de données", "Filtrage par langue", "Développement web Flask", "SQLAlchemy / ORM"],
+      },
+      features: {
+        en: [
+          "End-to-end data collection and cleaning pipeline",
+          "Language filtering with NLTK",
+          "VADER lexicon-based sentiment scoring",
+          "Pretrained RoBERTa transformer sentiment analysis",
+          "Product recommendations driven by sentiment signals",
+          "Flask web app with SQLAlchemy persistence",
+        ],
+        fr: [
+          "Pipeline de collecte et de nettoyage de bout en bout",
+          "Filtrage par langue avec NLTK",
+          "Score de sentiment lexical avec VADER",
+          "Analyse de sentiment par transformer RoBERTa pré-entraîné",
+          "Recommandations de produits pilotées par les signaux de sentiment",
+          "Application web Flask avec persistance SQLAlchemy",
+        ],
+      },
+      highlights: {
+        en: [
+          "Combines lexicon-based (VADER) and transformer-based (RoBERTa) sentiment analysis",
+          "Full NLP pipeline from raw review collection through cleaning and language filtering",
+          "Sentiment signals translated into a product recommendation layer",
+          "Pretrained transformer integration within a deployable Flask application",
+        ],
+        fr: [
+          "Combine l'analyse de sentiment lexicale (VADER) et par transformer (RoBERTa)",
+          "Pipeline NLP complet, de la collecte d'avis au nettoyage et filtrage de langue",
+          "Signaux de sentiment traduits en une couche de recommandation de produits",
+          "Intégration d'un transformer pré-entraîné dans une application Flask déployable",
+        ],
+      },
+      metrics: [],
+      links: [{ label: "GitHub", href: "https://github.com/AmineHamane/Amazon-NLP-reviews", kind: "github" }],
+    },
+
     {
       id: "ds-diploma-portfolio",
+      hideOnCv: true,
       name: "Data Science Diploma Portfolio",
       category: "coursework",
       status: "coursework",
@@ -1028,15 +1084,14 @@ export const site: SiteContent = {
         { label: { en: "Module folders", fr: "Dossiers de modules" }, value: "29" },
         { label: { en: "ISL lab notebooks", fr: "Notebooks ISL" }, value: "12" },
       ],
-      repoPath: "Chap1–Chap7",
-      links: [{ label: "GitHub", href: GITHUB_URL, kind: "github" }],
+      privateCode: true,
     },
   ],
 
   experience: [
     {
       role: { en: "Data & ML Consultant / Python Developer", fr: "Consultant Data & ML / Développeur Python" },
-      company: "Independent Projects",
+      company: { en: "Self-employed", fr: "Travailleur autonome" },
       location: "Montréal, QC",
       period: "2021 – Present",
       bullets: {
@@ -1045,12 +1100,14 @@ export const site: SiteContent = {
           "Develop data pipelines with Pandas and SQL, and machine-learning models with Scikit-Learn, including NLP projects.",
           "Design and ship backends and APIs with FastAPI, Flask, and Django.",
           "Integrate LLM-assisted workflows using OpenAI, Claude, and Gemini, with human validation and data protection.",
+          "Launched JD Market, a subscription alert service, on the web, the App Store and Google Play (2026).",
         ],
         fr: [
           "Création de scripts Python, d'applications web et de prototypes pour automatiser des processus métier et accélérer la décision.",
           "Développement de pipelines de données avec Pandas et SQL, et de modèles de machine learning avec Scikit-Learn, incluant des projets NLP.",
           "Conception et mise en service de backends et d'API avec FastAPI, Flask et Django.",
           "Intégration de workflows assistés par LLM (OpenAI, Claude, Gemini), avec validation humaine et protection des données.",
+          "Lancement de JD Market, un service d'alertes par abonnement, sur le web, l'App Store et Google Play (2026).",
         ],
       },
     },
@@ -1059,7 +1116,7 @@ export const site: SiteContent = {
         en: "Systems Administrator · IT Operations",
         fr: "Administrateur de systèmes · Opérations TI"
       },
-      company: "Gildan",
+      company: { en: "Gildan", fr: "Gildan" },
       location: "Montréal, QC",
       period: "Feb 2020 – Oct 2025",
       bullets: {
@@ -1083,7 +1140,7 @@ export const site: SiteContent = {
     },
     {
       role: { en: "IT Support Technician", fr: "Technicien support informatique" },
-      company: "CGI Group",
+      company: { en: "CGI Group", fr: "Groupe CGI" },
       location: "Montréal, QC",
       period: "Jun 2018 – Sep 2019",
       bullets: {
@@ -1133,13 +1190,13 @@ export const site: SiteContent = {
 
   cv: {
     headline: {
-      en: "Python Developer · Data Science · Machine Learning · Generative AI",
-      fr: "Développeur Python · Data Science · Machine Learning · IA générative",
+      en: "Python Developer · Automation & AI · Microsoft 365 / Azure",
+      fr: "Développeur Python · Automatisation et IA · Microsoft 365 / Azure",
     },
     summary: {
-        en: "Python developer with 5+ years of IT experience, combining data and ML with full-stack web and mobile development and automation. I build complete systems end-to-end — data pipelines and Python/API services, React/TypeScript and Expo/React Native interfaces, and the operational automation around them — and ship them to production. Backed by an IT Operations foundation (monitoring, log analysis, testing, security basics, documentation, deployment). Native French, professional English.",
-        fr: "Développeur Python avec plus de 5 ans d'expérience en TI, alliant données et ML au développement full-stack web et mobile et à l'automatisation. Je construis des systèmes complets de bout en bout — pipelines de données et services Python/API, interfaces React/TypeScript et Expo/React Native, et l'automatisation opérationnelle qui les entoure — et je les livre en production. Appuyé par un socle en Opérations TI (surveillance, analyse de journaux, tests, bases de la sécurité, documentation, déploiement). Français langue maternelle, anglais professionnel."
-      },
+      en: "Python developer with 5+ years in enterprise IT, specialised in automation and AI. At Gildan: administration of Microsoft 365, Windows Server, Active Directory and VMware, level 2/3 support, and Python and PowerShell automation. On my own projects: AI agents, data pipelines, and web and mobile products, including a service live on the App Store and Google Play. Native French, professional English.",
+      fr: "Développeur Python avec plus de 5 ans en TI d'entreprise, spécialisé en automatisation et en IA. Chez Gildan : administration de Microsoft 365, Windows Server, Active Directory et VMware, support de niveau 2/3 et automatisation en Python et PowerShell. Dans mes projets : agents IA, pipelines de données et produits web et mobiles, dont un service offert sur l'App Store et Google Play. Français langue maternelle, anglais professionnel.",
+    },
   },
 
   ui: {
@@ -1153,16 +1210,16 @@ export const site: SiteContent = {
     scroll: { en: "Scroll", fr: "Défiler" },
     aboutEyebrow: { en: "01 — About", fr: "01 — Profil" },
     skillsEyebrow: { en: "02 — Skills", fr: "02 — Compétences" },
-    skillsHeading: { en: "A full-stack data toolkit", fr: "Une boîte à outils data full-stack" },
+    skillsHeading: { en: "Systems, automation and AI", fr: "Systèmes, automatisation et IA" },
     skillsSub: {
-      en: "Three pillars that take a problem from raw data to a running, AI-powered service.",
-      fr: "Trois piliers qui mènent un problème de la donnée brute à un service IA en production.",
+      en: "Four areas that work together: run the systems, automate the work, and put AI where it helps.",
+      fr: "Quatre domaines qui se complètent : exploiter les systèmes, automatiser le travail et placer l'IA où elle aide.",
     },
     projectsEyebrow: { en: "03 — Projects", fr: "03 — Projets" },
     projectsHeading: { en: "Selected work", fr: "Travaux sélectionnés" },
     projectsSub: {
-      en: "From a live deep-learning trading system to data pipelines and NLP — each project maps to concrete, in-demand skills.",
-      fr: "D'un système de trading en deep learning à des pipelines de données et du NLP — chaque projet renvoie à des compétences concrètes et recherchées.",
+      en: "Products in production, a Microsoft 365 lab, automation and data projects. Some code is private: I can walk you through it on request.",
+      fr: "Des produits en production, un labo Microsoft 365, des projets d'automatisation et de données. Une partie du code est privée : je peux vous la présenter sur demande.",
     },
     experienceEyebrow: { en: "04 — Experience", fr: "04 — Expérience" },
     experienceHeading: { en: "Where I've worked", fr: "Mon parcours" },
@@ -1171,8 +1228,8 @@ export const site: SiteContent = {
     contactEyebrow: { en: "05 — Contact", fr: "05 — Contact" },
     contactHeading: { en: "Let's build something", fr: "Construisons quelque chose" },
     contactSub: {
-      en: "Open to data, ML, and Python roles — full-time, contract, or freelance. The fastest way to reach me is email.",
-      fr: "Ouvert aux postes data, ML et Python — temps plein, contrat ou freelance. Le plus rapide pour me joindre : le courriel.",
+      en: "Open to systems administration, automation, AI and Python roles: full-time, contract or freelance. The fastest way to reach me is email.",
+      fr: "Ouvert aux postes en administration de systèmes, automatisation, IA et Python : temps plein, contrat ou freelance. Le plus rapide pour me joindre : le courriel.",
     },
     emailMe: { en: "Email me", fr: "Écrivez-moi" },
     copyEmail: { en: "Copy email", fr: "Copier le courriel" },
@@ -1206,6 +1263,11 @@ export const site: SiteContent = {
     catData: { en: "Data Engineering", fr: "Ingénierie de données" },
     catWeb: { en: "SaaS / Backend", fr: "SaaS / Backend" },
     catNlp: { en: "NLP", fr: "NLP" },
+    catMobile: { en: "Mobile", fr: "Mobile" },
+    catCloud: { en: "Microsoft 365 & Cloud", fr: "Microsoft 365 et cloud" },
+    privateCode: { en: "Private code", fr: "Code privé" },
+    privateCodeNote: { en: "The code is private. I can walk you through it on request.", fr: "Le code est privé. Je peux vous le présenter sur demande." },
+    mShots: { en: "Screenshots", fr: "Captures d'écran" },
     catAutomation: { en: "Automation", fr: "Automatisation" },
     catCoursework: { en: "Foundations", fr: "Fondations" },
     backToTop: { en: "Back to top", fr: "Haut de page" },
@@ -1233,5 +1295,48 @@ export const site: SiteContent = {
     cvEducation: { en: "Education", fr: "Formation" },
     cvCerts: { en: "Certifications", fr: "Certifications" },
     cvLanguages: { en: "Languages", fr: "Langues" },
+    // Redesign: navigation, theme and search
+    navHome: { en: "Amine Hamane — home", fr: "Amine Hamane — accueil" },
+    mainNav: { en: "Main", fr: "Navigation principale" },
+    searchOpen: { en: "Search", fr: "Rechercher" },
+    themeToLight: { en: "Switch to light theme", fr: "Passer au thème clair" },
+    themeToDark: { en: "Switch to dark theme", fr: "Passer au thème sombre" },
+    paletteTitle: { en: "Search the site", fr: "Rechercher dans le site" },
+    palettePlaceholder: { en: "Search a project, a skill, a section…", fr: "Rechercher un projet, une compétence, une section…" },
+    paletteEmpty: { en: "No results. Try another word.", fr: "Aucun résultat. Essayez un autre mot." },
+    paletteHint: { en: "↑ ↓ to move · Enter to open · Esc to close", fr: "↑ ↓ pour naviguer · Entrée pour ouvrir · Échap pour fermer" },
+    palSections: { en: "Sections", fr: "Sections" },
+    palActions: { en: "Actions", fr: "Actions" },
+    actLangSwitch: { en: "Switch to French", fr: "Passer en anglais" },
+    actGithub: { en: "Open GitHub", fr: "Ouvrir GitHub" },
+    // Redesign: hero console
+    consoleTitle: { en: "console · illustrative demo", fr: "console · démo illustrative" },
+    consoleTabs: { en: "Demo scenarios", fr: "Scénarios de démonstration" },
+    consoleRunning: { en: "running…", fr: "exécution…" },
+    consoleDone: { en: "done", fr: "terminé" },
+    consoleReplay: { en: "Replay", fr: "Rejouer" },
+    consoleNote: { en: "Sample data · project code is private", fr: "Données fictives · le code des projets est privé" },
+    consoleCase: { en: "See the case study", fr: "Voir l'étude de cas" },
+    paletteTip: { en: "to search projects, skills and sections", fr: "pour chercher un projet, une compétence, une section" },
+    // Redesign: profile, skills explorer, case studies
+    inProduction: { en: "In production", fr: "En production" },
+    skillsPick: { en: "Pick a skill to see where I used it.", fr: "Choisissez une compétence pour voir où je l'ai utilisée." },
+    skillsCountNote: { en: "The number counts the projects and roles where the skill was used.", fr: "Le chiffre compte les projets et les postes où la compétence a servi." },
+    skillsResults: { en: "Where it was used", fr: "Où elle a servi" },
+    resultOne: { en: "result for", fr: "résultat pour" },
+    resultMany: { en: "results for", fr: "résultats pour" },
+    projectOne: { en: "project", fr: "projet" },
+    projectMany: { en: "projects", fr: "projets" },
+    roleOne: { en: "role", fr: "poste" },
+    roleMany: { en: "roles", fr: "postes" },
+    filtersLabel: { en: "Filter projects", fr: "Filtrer les projets" },
+    caseStudy: { en: "Case study", fr: "Étude de cas" },
+    copyLink: { en: "Copy link", fr: "Copier le lien" },
+    linkCopied: { en: "Link copied", fr: "Lien copié" },
+    stepWord: { en: "Step", fr: "Étape" },
+    prevProject: { en: "Previous project", fr: "Projet précédent" },
+    nextProject: { en: "Next project", fr: "Projet suivant" },
+    roleLabel: { en: "Role", fr: "Rôle" },
+    periodLabel: { en: "Period", fr: "Période" },
   },
 };

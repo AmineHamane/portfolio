@@ -1,143 +1,77 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Mail, MapPin } from "lucide-react";
+import Link from "next/link";
+import { useSyncExternalStore } from "react";
+import { ArrowRight, Download } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import { ForecastChart } from "./ForecastChart";
+import { openPalette } from "@/lib/palette";
 import { GithubIcon } from "./icons";
-import { Eyebrow, GhostButton, GradientButton } from "./ui";
+import { OpsConsole } from "./OpsConsole";
+import { Kbd, buttonClass, iconButtonClass } from "./ui";
+
+const noSubscribe = () => () => {};
 
 export function Hero() {
   const { t, ui, site } = useI18n();
-  const reduce = useReducedMotion();
-  const roles = site.hero.rotatingRoles;
-  const [idx, setIdx] = useState(0);
-
-  useEffect(() => {
-    const id = setInterval(() => setIdx((i) => (i + 1) % roles.length), 2600);
-    return () => clearInterval(id);
-  }, [roles.length]);
-
-  const ease = [0.16, 1, 0.3, 1] as const;
-  const rise = (delay: number) => ({
-    initial: { opacity: 0, y: reduce ? 0 : 18 },
-    animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.7, delay, ease },
-  });
+  const apple = useSyncExternalStore(noSubscribe, () => /Mac|iPhone|iPad|iPod/.test(navigator.userAgent), () => false);
+  const city = t(site.identity.location).split(" · ")[0];
 
   return (
-    <section id="top" className="relative mx-auto max-w-6xl px-5 pt-32 pb-20 sm:px-8 sm:pt-40 lg:pt-44">
-      <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
-        {/* Left: copy */}
-        <div>
-          <motion.div {...rise(0)} className="flex flex-wrap items-center gap-2.5">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5">
-              <span className="relative flex h-2 w-2">
-                {!reduce && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-75" />}
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-lime" />
-              </span>
-              <span className="text-xs font-medium text-fg-muted">{ui("openToWork")}</span>
-            </span>
-            <Eyebrow>{t(site.hero.eyebrow)}</Eyebrow>
-          </motion.div>
+    <section id="top" tabIndex={-1} className="relative overflow-hidden outline-none">
+      <div
+        aria-hidden="true"
+        className="dot-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_30%_0%,black_25%,transparent_70%)]"
+      />
+      <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-28 sm:px-6 sm:pt-32 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:pb-24 lg:pt-36">
+        <div className="min-w-0">
+          <p className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-xs text-fg-muted">
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-ok" />
+            {ui("openToWork")} · {city}
+          </p>
 
-          <motion.h1
-            {...rise(0.08)}
-            className="mt-6 text-5xl font-bold leading-[1.04] tracking-tight sm:text-6xl lg:text-7xl"
-          >
+          {/* A no-break space before each "·" keeps separators at line ends, never at a line start. */}
+          <p className="mono-label mt-7">{t(site.hero.eyebrow).replace(/ · /g, "\u00a0· ")}</p>
+          <h1 className="mt-3 font-display text-[clamp(2.75rem,8vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.03em] text-fg lg:text-[clamp(2.75rem,5.6vw,4.5rem)]">
             {site.identity.name}
-          </motion.h1>
+          </h1>
+          <p className="mt-3 font-display text-lg font-medium leading-snug text-fg sm:text-[22px]">{t(site.identity.title)}</p>
 
-          {/* rotating role — animated brand gradient */}
-          <div className="mt-3 flex h-10 items-center text-2xl font-semibold sm:text-3xl">
-            <AnimatePresence mode="wait">
-              <motion.span
-                key={idx}
-                initial={{ opacity: 0, y: reduce ? 0 : 14, filter: reduce ? "blur(0px)" : "blur(8px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                exit={{ opacity: 0, y: reduce ? 0 : -14, filter: reduce ? "blur(0px)" : "blur(8px)" }}
-                transition={{ duration: 0.4 }}
-                className="animated-gradient"
-              >
-                {t(roles[idx])}
-              </motion.span>
-            </AnimatePresence>
-          </div>
+          <p className="mt-6 max-w-xl text-lg leading-snug text-fg">{t(site.hero.headline)}</p>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-fg-muted">{t(site.hero.subhead)}</p>
 
-          <motion.h2 {...rise(0.16)} className="mt-6 max-w-xl text-lg leading-snug text-fg sm:text-xl">
-            {t(site.hero.headline)}
-          </motion.h2>
-
-          <motion.p {...rise(0.22)} className="mt-4 max-w-xl text-base leading-relaxed text-fg-muted">
-            {t(site.hero.subhead)}
-          </motion.p>
-
-          <motion.div {...rise(0.3)} className="mt-8 flex flex-wrap items-center gap-3">
-            <GradientButton href="#projects">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#projects" className={buttonClass("primary", "group px-5")}>
               {t(site.hero.ctaPrimary)}
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </GradientButton>
-            <GhostButton href="#contact">
-              <Mail className="h-4 w-4" />
-              {t(site.hero.ctaSecondary)}
-            </GhostButton>
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
+            </a>
+            <Link href="/cv" className={buttonClass("secondary", "px-5")}>
+              <Download className="h-4 w-4" aria-hidden="true" />
+              {ui("downloadCv")}
+            </Link>
             <a
               href={site.identity.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="grid h-11 w-11 place-items-center rounded-full border border-white/15 bg-white/[0.03] text-fg-muted transition-colors hover:bg-white/[0.08] hover:text-fg"
+              className={iconButtonClass("h-12 w-12")}
             >
               <GithubIcon className="h-5 w-5" />
             </a>
-          </motion.div>
+          </div>
 
-          <motion.div {...rise(0.4)} className="mt-6 flex items-center gap-2 text-sm text-fg-dim">
-            <MapPin className="h-4 w-4" />
-            {t(site.identity.location)}
-          </motion.div>
+          <button
+            type="button"
+            onClick={openPalette}
+            className="mt-5 hidden min-h-11 items-center gap-2 rounded-[8px] text-sm text-fg-dim transition-colors hover:text-fg md:inline-flex"
+          >
+            <Kbd>{apple ? "⌘K" : "Ctrl K"}</Kbd>
+            {ui("paletteTip")}
+          </button>
         </div>
 
-        {/* Right: trading-terminal panel with forecast chart */}
-        <motion.div
-          initial={{ opacity: 0, y: reduce ? 0 : 24, scale: reduce ? 1 : 0.97 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.25, ease }}
-          className="card overflow-hidden"
-          style={{ boxShadow: "0 40px 120px -50px rgba(223,122,254,0.5)" }}
-        >
-          <div className="flex items-center justify-between border-b border-border px-4 py-3">
-            <div className="flex items-center gap-1.5">
-              <span className="h-3 w-3 rounded-full bg-rose/70" />
-              <span className="h-3 w-3 rounded-full bg-[#f5b342]/70" />
-              <span className="h-3 w-3 rounded-full bg-lime/70" />
-            </div>
-            <span className="font-[family-name:var(--font-jetbrains-mono)] text-[0.7rem] tracking-wide text-fg-dim">
-              eurusd_tft.forecast()
-            </span>
-          </div>
-          <div className="px-3 pt-4">
-            <ForecastChart />
-            <p className="px-2 pb-1 pt-1 text-right font-[family-name:var(--font-jetbrains-mono)] text-[0.62rem] text-fg-dim">
-              {ui("chartIllustrative")}
-            </p>
-          </div>
-          <div className="grid grid-cols-3 divide-x divide-border border-t border-border font-[family-name:var(--font-jetbrains-mono)] text-xs">
-            <div className="px-4 py-3">
-              <div className="text-fg-dim">model</div>
-              <div className="mt-1 font-semibold text-pink">TFT</div>
-            </div>
-            <div className="px-4 py-3">
-              <div className="text-fg-dim">horizon</div>
-              <div className="mt-1 font-semibold text-fg">next-bar</div>
-            </div>
-            <div className="px-4 py-3">
-              <div className="text-fg-dim">signal</div>
-              <div className="mt-1 font-semibold text-lime">fused</div>
-            </div>
-          </div>
-        </motion.div>
+        <div className="min-w-0">
+          <OpsConsole />
+        </div>
       </div>
     </section>
   );

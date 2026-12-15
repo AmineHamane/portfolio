@@ -12,6 +12,8 @@ type I18nValue = {
   t: (v: LS) => string;
   /** Resolve a localized list. */
   tl: (v: LL) => string[];
+  /** Localize a display period such as "Feb 2020 – Present". */
+  tp: (period: string) => string;
   /** UI chrome string by key. */
   ui: (key: keyof typeof site.ui) => string;
   site: typeof site;
@@ -19,6 +21,12 @@ type I18nValue = {
 
 const I18nContext = createContext<I18nValue | null>(null);
 const STORAGE_KEY = "amine-portfolio-locale";
+
+const PERIOD_FR: Record<string, string> = {
+  Jan: "janv.", Feb: "févr.", Mar: "mars", Apr: "avr.", May: "mai", Jun: "juin", Jul: "juill.",
+  Aug: "août", Sep: "sept.", Oct: "oct.", Nov: "nov.", Dec: "déc.", Present: "aujourd'hui",
+};
+const periodFr = (period: string) => period.replace(/[A-Z][a-z]+/g, (word) => PERIOD_FR[word] ?? word);
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("en");
@@ -52,6 +60,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
       toggle,
       t: (v: LS) => v[locale],
       tl: (v: LL) => v[locale],
+      tp: (period) => (locale === "fr" ? periodFr(period) : period),
       ui: (key) => site.ui[key][locale],
       site,
     }),

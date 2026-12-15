@@ -1,110 +1,75 @@
 "use client";
 
-import { Award, GraduationCap, Languages } from "lucide-react";
+import { useRef } from "react";
+import { motion, useScroll } from "motion/react";
+import { GraduationCap } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import { SectionHeading } from "./SectionHeading";
+import { useReduced } from "@/lib/useHydrated";
 import { Reveal } from "./Reveal";
+import { SectionHeading } from "./SectionHeading";
 
 export function Experience() {
-  const { t, tl, ui, site } = useI18n();
+  const { t, tl, tp, ui, site } = useI18n();
+  const reduce = useReduced();
+  const railRef = useRef<HTMLOListElement>(null);
+  // The rail fills as the timeline scrolls past the middle of the screen.
+  const { scrollYProgress } = useScroll({ target: railRef, offset: ["start 70%", "end 55%"] });
 
   return (
-    <section id="experience" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:px-8 sm:py-28">
+    <section id="experience" tabIndex={-1} className="mx-auto max-w-6xl px-4 py-20 outline-none sm:px-6 sm:py-28">
       <SectionHeading eyebrow={ui("experienceEyebrow")} heading={ui("experienceHeading")} />
 
-      {/* timeline */}
       <div className="relative">
-        <div className="absolute left-[7px] top-2 bottom-2 w-px bg-gradient-to-b from-accent/60 via-border to-transparent md:left-[9px]" />
-        <div className="space-y-8">
+        <div aria-hidden="true" className="absolute bottom-3 left-[9px] top-3 w-0.5 rounded-full bg-border" />
+        <motion.div
+          aria-hidden="true"
+          className="absolute bottom-3 left-[9px] top-3 w-0.5 origin-top rounded-full bg-accent"
+          style={{ scaleY: reduce ? 1 : scrollYProgress }}
+        />
+        <ol ref={railRef} className="space-y-6">
           {site.experience.map((job, i) => (
-            <Reveal key={i} delay={i * 0.06}>
-              <div className="relative pl-8 md:pl-12">
-                <span className="absolute left-0 top-1.5 grid h-4 w-4 place-items-center rounded-full border-2 border-accent bg-bg md:h-5 md:w-5">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                </span>
-                <div className="card p-5 sm:p-6">
-                  <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                    <h3 className="font-[family-name:var(--font-inter)] text-lg font-semibold text-fg">
-                      {t(job.role)}
-                    </h3>
-                    <span className="font-[family-name:var(--font-jetbrains-mono)] text-xs text-accent">{job.period}</span>
-                  </div>
-                  <div className="mt-0.5 text-sm text-fg-muted">
-                    {job.company} · {job.location}
-                  </div>
-                  <ul className="mt-4 space-y-2.5">
+            <li key={i} id={`job-${i}`} tabIndex={-1} data-anchor className="group relative pl-9 outline-none sm:pl-11">
+              <span
+                aria-hidden="true"
+                className="absolute left-[3px] top-6 h-3.5 w-3.5 rounded-full border-2 border-accent bg-bg"
+              />
+              <Reveal>
+                <div className="card p-5 transition-colors group-focus:border-accent sm:p-6">
+                  <p className="font-mono text-xs text-link">{tp(job.period)}</p>
+                  <h3 className="mt-2 font-display text-xl font-bold tracking-[-0.01em] text-fg">{t(job.role)}</h3>
+                  <p className="mt-0.5 text-sm text-fg-muted">
+                    {t(job.company)} · {job.location}
+                  </p>
+                  <ul className="mt-4 max-w-[75ch] space-y-2.5">
                     {tl(job.bullets).map((b, bi) => (
-                      <li key={bi} className="flex gap-3 text-sm leading-relaxed text-fg-muted">
-                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent/70" />
+                      <li key={bi} className="flex gap-3 text-[15px] leading-relaxed text-fg-muted">
+                        <span aria-hidden="true" className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-fg-dim" />
                         <span>{b}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
-              </div>
-            </Reveal>
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
 
-      {/* education + certs + languages */}
-      <div className="mt-12 grid gap-5 md:grid-cols-3">
-        <Reveal>
-          <div className="card h-full p-6">
-            <div className="flex items-center gap-2 text-accent">
-              <GraduationCap className="h-5 w-5" />
-              <span className="mono-label">{ui("educationHeading")}</span>
-            </div>
-            {site.education.map((e, i) => (
-              <div key={i} className="mt-4">
-                <div className="font-[family-name:var(--font-inter)] text-base font-semibold text-fg">
-                  {t(e.degree)}
-                </div>
-                <div className="text-sm text-fg-muted">{e.school}</div>
-                <p className="mt-2 text-xs leading-relaxed text-fg-dim">{t(e.detail)}</p>
-              </div>
-            ))}
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.08}>
-          <div className="card h-full p-6">
-            <div className="flex items-center gap-2 text-lime">
-              <Award className="h-5 w-5" />
-              <span className="mono-label" style={{ color: "var(--color-lime)" }}>
-                {ui("certsHeading")}
-              </span>
-            </div>
-            <ul className="mt-4 space-y-2.5">
-              {site.certifications.map((c, i) => (
-                <li key={i} className="flex items-center gap-2.5 text-sm text-fg-muted">
-                  <span className="h-1.5 w-1.5 rounded-full bg-lime" />
-                  {t(c)}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.16}>
-          <div className="card h-full p-6">
-            <div className="flex items-center gap-2 text-violet">
-              <Languages className="h-5 w-5" />
-              <span className="mono-label" style={{ color: "var(--color-violet)" }}>
-                {ui("cvLanguages")}
-              </span>
-            </div>
-            <ul className="mt-4 space-y-2.5">
-              {site.identity.languages.map((l, i) => (
-                <li key={i} className="flex items-center gap-2.5 text-sm text-fg-muted">
-                  <span className="h-1.5 w-1.5 rounded-full bg-violet" />
-                  {t(l)}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
-      </div>
+      <Reveal className="mt-10">
+        <h3 className="flex items-center gap-2 text-sm text-fg-muted">
+          <GraduationCap className="h-4 w-4 text-link" aria-hidden="true" />
+          {ui("educationHeading")}
+        </h3>
+        <ul className="mt-3 grid gap-4 md:grid-cols-2">
+          {site.education.map((e, i) => (
+            <li key={i} className="card p-5 sm:p-6">
+              <p className="font-display text-lg font-semibold text-fg">{t(e.degree)}</p>
+              <p className="text-sm text-fg-muted">{e.school}</p>
+              <p className="mt-2 text-sm leading-relaxed text-fg-muted">{t(e.detail)}</p>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </section>
   );
 }

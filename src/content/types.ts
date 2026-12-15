@@ -15,6 +15,8 @@ export type ProjectCategory =
   | "web-app"
   | "nlp"
   | "automation"
+  | "mobile"
+  | "cloud"
   | "coursework";
 
 export type ProjectStatus =
@@ -29,6 +31,8 @@ export type Metric = { label: LS; value: string; note?: LS };
 export type PipelineStep = { label: LS; desc: LS };
 
 export type ProjectLink = { label: string; href: string; kind: "github" | "demo" | "external" };
+
+export type ProjectShot = { src: string; width: number; height: number; alt: LS };
 
 export type Project = {
   id: string;
@@ -57,8 +61,12 @@ export type Project = {
   metrics: Metric[];
   /** Optional ordered architecture pipeline (flagship case study). */
   pipeline?: PipelineStep[];
-  repoPath: string;
   links?: ProjectLink[];
+  shots?: ProjectShot[];
+  /** The code is not public: the UI says so instead of linking to it. */
+  privateCode?: boolean;
+  /** Keep the project on the site but out of the printable CV. */
+  hideOnCv?: boolean;
 };
 
 export type SkillGroup = {
@@ -70,7 +78,7 @@ export type SkillGroup = {
 
 export type ExperienceItem = {
   role: LS;
-  company: string;
+  company: LS;
   location: string;
   period: string;
   bullets: LL;

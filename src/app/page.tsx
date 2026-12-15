@@ -1,4 +1,3 @@
-import { AnimatedBackground } from "@/components/AnimatedBackground";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
@@ -10,10 +9,10 @@ import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
-    <>
-      <AnimatedBackground />
+    // #site is made inert while a dialog (search, case study) is open.
+    <div id="site">
       <Nav />
-      <main id="main" tabIndex={-1}>
+      <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <About />
         <Skills />
@@ -22,6 +21,6 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

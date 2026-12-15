@@ -18,5 +18,7 @@ export const CATEGORY_UI: Record<ProjectCategory, string> = {
   "web-app": "catWeb",
   nlp: "catNlp",
   automation: "catAutomation",
+  mobile: "catMobile",
+  cloud: "catCloud",
   coursework: "catCoursework",
 };

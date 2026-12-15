@@ -1,10 +1,10 @@
 # Amine Hamane — Portfolio
 
-A modern, bilingual (EN/FR), animated portfolio for **Amine Hamane** — Python Developer · Data Science · Machine Learning · Generative AI.
+A modern, bilingual (EN/FR), animated portfolio for **Amine Hamane** — Python Developer · Automation & AI · Microsoft 365 / Azure.
 
 **🌐 Live:** [amine-hamane.vercel.app](https://amine-hamane.vercel.app)
 
-A premium dark experience: a true-black canvas with a twinkling starfield, an animated purple→pink brand gradient, glassmorphism, 3D tilt-glow project cards, per-project case studies with skill breakdowns, data-viz accents, and a print-ready CV page.
+An "operations console" design, dark by default with a light theme: a live console demo in the hero, a linkable case study for every project (`/#project/<id>`), a skill explorer that shows where each skill was used (projects and jobs), a Ctrl/⌘K search palette, and a print-ready CV page. Keyboard-accessible and reduced-motion aware.
 
 ## Stack
 
@@ -58,19 +58,25 @@ src/
 │  ├─ page.tsx          # single-page composition
 │  ├─ globals.css       # design system (Tailwind v4 @theme + utilities)
 │  └─ cv/page.tsx       # print-ready bilingual CV (Print → Save as PDF)
-├─ components/          # Nav, Hero, About, Skills, Projects(+Card/Modal), Experience, Contact, Footer, charts
+├─ components/          # Nav, Hero (+OpsConsole), About, Skills, Projects (+ProjectCard, CaseStudy, Pipeline), Experience, Contact, Footer, CommandPalette
 ├─ content/
 │  ├─ types.ts          # content model types
-│  └─ site.ts           # ⭐ single source of truth (bilingual content + projects)
+│  ├─ site.ts           # ⭐ single source of truth (bilingual content + projects)
+│  ├─ recentProjects.ts # 2026 projects, imported by site.ts
+│  └─ consoleDemo.ts    # scripted lines for the hero console (illustrative data)
 └─ lib/
    ├─ i18n.tsx          # locale context (EN/FR, localStorage + <html lang>)
-   ├─ accent.ts         # per-project accent colors
+   ├─ theme.ts          # light/dark theme (+ theme-script.ts: set before paint, no flash)
+   ├─ projectLink.ts    # case-study deep links (#project/<id>) and Back-button behaviour
+   ├─ skillIndex.ts     # skill → projects and jobs that used it
+   ├─ palette.ts        # Ctrl/⌘K search palette events
+   ├─ modal.ts          # page lock + focus return for dialogs
    └─ projectMeta.ts    # status/category → UI label maps
 ```
 
 ## Editing content
 
-Everything a recruiter sees lives in [`src/content/site.ts`](src/content/site.ts). Each translatable field is an `{ en, fr }` object; tech names and metrics are language-neutral. Add a project by appending to the `projects` array — the cards, filters, and modal pick it up automatically.
+Everything a recruiter sees lives in [`src/content/site.ts`](src/content/site.ts) and [`src/content/recentProjects.ts`](src/content/recentProjects.ts). Each translatable field is an `{ en, fr }` object; tech names and metrics are language-neutral. Add a project by appending to the `projects` array — the cards, filters, case study, search palette and skill explorer pick it up automatically. Set `privateCode: true` when the source is not public (the card then shows a lock instead of a repository link), and `hideOnCv: true` to keep a project off the CV.
 
 ## The CV
 

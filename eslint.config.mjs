@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Local notes and backups, not part of the site.
+    "drafts/**",
   ]),
 ]);
 

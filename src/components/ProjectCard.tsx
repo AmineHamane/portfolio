@@ -1,112 +1,125 @@
 "use client";
 
-import { ArrowUpRight, Star } from "lucide-react";
-import type { Project } from "@/content/types";
+import Image from "next/image";
+import { ArrowRight, ArrowUpRight, Check, Lock } from "lucide-react";
+import type { Project, ProjectLink } from "@/content/types";
 import { useI18n } from "@/lib/i18n";
-import { accentA, accentHex } from "@/lib/accent";
+import { openProject } from "@/lib/projectLink";
 import { CATEGORY_UI, STATUS_UI } from "@/lib/projectMeta";
-import { PipelineDiagram } from "./PipelineDiagram";
-import { TiltGlowCard } from "./TiltGlowCard";
+import { cn } from "@/lib/utils";
 import { GithubIcon } from "./icons";
+import { PipelineChips } from "./Pipeline";
+import { StatusDot } from "./ui";
 
-export function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
-  const { t, tl, ui } = useI18n();
-  const hex = accentHex(project.accent);
-  const featured = project.featured && project.category === "flagship";
-  const skills = tl(project.skillsShown);
+export type CardVariant = "default" | "wide" | "pipeline";
+
+export function LinkIcon({ kind, className }: { kind: ProjectLink["kind"]; className?: string }) {
+  return kind === "github" ? <GithubIcon className={className} /> : <ArrowUpRight className={className} aria-hidden="true" />;
+}
+
+/**
+ * Project card. The whole card opens the case study (a stretched button);
+ * outside links sit above it so they stay clickable on their own.
+ */
+export function ProjectCard({ project: p, variant = "default" }: { project: Project; variant?: CardVariant }) {
+  const { t, tl, tp, ui } = useI18n();
+  const wide = variant === "wide";
+  const shots = wide ? (p.shots ?? []).slice(0, 2) : [];
+  const tech = p.techStack.slice(0, wide ? 8 : variant === "pipeline" ? 6 : 4);
+  const moreTech = p.techStack.length - tech.length;
+  const links = (p.links ?? []).slice(0, wide ? 3 : 2);
 
   return (
-    <TiltGlowCard accent={hex} className="flex h-full flex-col p-6">
-      {/* accent top line */}
-      <span
-        className="absolute inset-x-0 top-0 h-px opacity-70"
-        style={{ background: `linear-gradient(90deg, transparent, ${hex}, transparent)` }}
-      />
+    <article className={cn("card card-hover group relative flex h-full flex-col p-5 sm:p-6", wide && "lg:flex-row lg:gap-8")}>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <div className={cn("flex gap-x-3 gap-y-1.5", variant === "default" ? "flex-col" : "flex-wrap items-center justify-between")}>
+          <p className="font-mono text-xs uppercase tracking-[0.12em] text-link">{ui(CATEGORY_UI[p.category])}</p>
+          <p className="flex items-center gap-1.5 text-xs text-fg-muted">
+            <StatusDot status={p.status} />
+            {ui(STATUS_UI[p.status])}
+            {p.period && <span>· {tp(p.period)}</span>}
+          </p>
+        </div>
 
-      {/* Stretched, accessible open trigger covering the card. */}
-      <button
-        type="button"
-        onClick={onOpen}
-        aria-label={`${project.name} — ${ui("explore")}`}
-        className="absolute inset-0 z-[1] cursor-pointer rounded-[inherit]"
-      />
+        <h3 className={cn("mt-3 font-display font-bold tracking-[-0.01em] text-fg", wide ? "text-2xl sm:text-3xl" : "text-xl sm:text-[22px]")}>
+          {p.name}
+        </h3>
+        <p className="mt-2 text-sm leading-relaxed text-fg-muted sm:text-[15px]">{t(p.tagline)}</p>
 
-      <div className="relative flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <span
-            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-[family-name:var(--font-jetbrains-mono)] text-[0.65rem] uppercase tracking-wide"
-            style={{ background: accentA(project.accent, 0.14), color: hex }}
-          >
-            {ui(CATEGORY_UI[project.category])}
-          </span>
-          {featured && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-white/10 px-2.5 py-1 text-[0.65rem] font-medium text-fg-muted">
-              <Star className="h-3 w-3" style={{ color: hex }} />
-              {ui("featured")}
+        {wide && (
+          <ul className="mt-4 space-y-2">
+            {tl(p.highlights)
+              .slice(0, 3)
+              .map((h) => (
+                <li key={h} className="flex gap-2.5 text-sm leading-relaxed text-fg">
+                  <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-ok" aria-hidden="true" />
+                  {h}
+                </li>
+              ))}
+          </ul>
+        )}
+
+        {variant === "pipeline" && p.pipeline && <PipelineChips steps={p.pipeline} className="mt-4" />}
+
+        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={ui("mTech")}>
+          {tech.map((x) => (
+            <li key={x} className="chip">
+              {x}
+            </li>
+          ))}
+          {moreTech > 0 && <li className="chip text-fg-dim">+{moreTech}</li>}
+        </ul>
+
+        <div className="mt-auto flex flex-wrap items-center gap-x-1 gap-y-1 pt-4">
+          {links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative z-[2] inline-flex min-h-11 items-center gap-1.5 rounded-[8px] px-2 text-sm text-fg-muted transition-colors first:-ml-2 hover:bg-surface-2 hover:text-fg"
+            >
+              <LinkIcon kind={l.kind} className="h-3.5 w-3.5" />
+              {l.label}
+            </a>
+          ))}
+          {p.privateCode && (
+            <span className={cn("inline-flex min-h-11 items-center gap-1.5 text-xs text-fg-dim", links.length ? "px-2" : "")}>
+              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+              {ui("privateCode")}
             </span>
           )}
-        </div>
-        <div className="flex flex-col items-end gap-1">
-          <span className="flex items-center gap-1.5 font-[family-name:var(--font-jetbrains-mono)] text-[0.65rem] text-fg-muted">
-            <span className="h-1.5 w-1.5 rounded-full" style={{ background: hex }} />
-            {ui(STATUS_UI[project.status])}
+          <span aria-hidden="true" className="ml-auto inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-link">
+            {ui("caseStudy")}
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </span>
-          {project.period && (
-            <span className="font-[family-name:var(--font-jetbrains-mono)] text-[0.62rem] text-fg-dim">{project.period}</span>
-          )}
         </div>
       </div>
 
-      <h3 className="relative mt-4 text-xl font-semibold tracking-tight text-fg sm:text-2xl">{project.name}</h3>
-      <p className="relative mt-2 text-sm leading-relaxed text-fg-muted">{t(project.tagline)}</p>
-
-      {featured && project.pipeline && (
-        <div className="relative mt-5 hidden lg:block">
-          <PipelineDiagram steps={project.pipeline} accent={project.accent} />
+      {shots.length > 0 && (
+        <div className="mt-5 flex gap-3 lg:mt-0 lg:w-[40%] lg:shrink-0">
+          {shots.map((s) => (
+            <div key={s.src} className="aspect-[9/14] min-w-0 flex-1 overflow-hidden rounded-[10px] border border-border bg-surface-2">
+              <Image
+                src={s.src}
+                width={s.width}
+                height={s.height}
+                alt={t(s.alt)}
+                sizes="(min-width: 1024px) 220px, 45vw"
+                className="h-full w-full object-cover object-top"
+              />
+            </div>
+          ))}
         </div>
       )}
 
-      <div className="relative mt-5 flex flex-wrap gap-1.5">
-        {project.techStack.slice(0, featured ? 8 : 5).map((tech) => (
-          <span key={tech} className="chip">
-            {tech}
-          </span>
-        ))}
-        {project.techStack.length > (featured ? 8 : 5) && (
-          <span className="chip" style={{ color: hex }}>
-            +{project.techStack.length - (featured ? 8 : 5)}
-          </span>
-        )}
-      </div>
-
-      <div className="relative mt-6 flex items-center justify-between border-t border-white/[0.06] pt-4">
-        <span className="text-xs text-fg-muted">
-          {skills.length} {ui("skillsWord")}
-        </span>
-        <div className="flex items-center gap-3">
-          {project.links?.map((l) =>
-            l.kind === "github" ? (
-              <a
-                key={l.href}
-                href={l.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${project.name} — GitHub`}
-                className="relative z-[2] grid h-8 w-8 place-items-center rounded-lg text-fg-muted transition-colors hover:bg-white/[0.06] hover:text-fg"
-              >
-                <GithubIcon className="h-4 w-4" />
-              </a>
-            ) : null,
-          )}
-          <span
-            className="inline-flex items-center gap-1 text-sm font-medium transition-transform group-hover:translate-x-0.5"
-            style={{ color: hex }}
-          >
-            {ui("explore")}
-            <ArrowUpRight className="h-4 w-4" />
-          </span>
-        </div>
-      </div>
-    </TiltGlowCard>
+      <button
+        type="button"
+        data-project-open={p.id}
+        onClick={() => openProject(p.id)}
+        aria-label={`${p.name} — ${ui("caseStudy")}`}
+        className="absolute inset-0 z-[1] rounded-[14px]"
+      />
+    </article>
   );
 }

@@ -1,17 +1,17 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { ReactNode } from "react";
+import { useReduced } from "@/lib/useHydrated";
 
 /**
- * Fade-and-rise on scroll into view. Under prefers-reduced-motion the vertical
- * offset is dropped (fade only, no movement) — motion/react JS animations are
- * not affected by the CSS reduced-motion override, so we gate it here.
+ * Short fade-and-rise when a block scrolls into view. With reduced motion it
+ * appears at once (no movement, no fade).
  */
 export function Reveal({
   children,
   delay = 0,
-  y = 18,
+  y = 14,
   className,
 }: {
   children: ReactNode;
@@ -19,14 +19,14 @@ export function Reveal({
   y?: number;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
+  const reduce = useReduced();
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: reduce ? 0 : y }}
+      initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: reduce ? 0.3 : 0.6, delay: reduce ? 0 : delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={reduce ? { duration: 0 } : { duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
