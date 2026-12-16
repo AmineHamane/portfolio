@@ -1,9 +1,10 @@
 /** Page sections, in order, with their navigation label keys. */
 export const SECTIONS = [
-  { id: "about", key: "navAbout" },
+  { id: "featured", key: "navFeatured" },
+  { id: "experience", key: "navExperience" },
   { id: "skills", key: "navSkills" },
   { id: "projects", key: "navProjects" },
-  { id: "experience", key: "navExperience" },
+  { id: "about", key: "navAbout" },
   { id: "contact", key: "navContact" },
 ] as const;
 

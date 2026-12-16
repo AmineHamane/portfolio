@@ -2,12 +2,15 @@ import type { LS } from "./types";
 
 /**
  * Hero console: three short, illustrative runs drawn from the case studies.
- * Sample data only; every step matches what the project really does.
+ * Sample data only. Names are fictional (System A, System B, novatech-lab,
+ * PROC-SYNC-xx); no host, tenant, address or employer system appears, and
+ * no figure is presented as a real result.
  */
 export type ConsoleLineKind = "cmd" | "ok" | "info" | "ask" | "warn";
 
 export type ConsoleScenario = {
   id: string;
+  /** "Name · detail": the detail is hidden on narrow screens. */
   label: LS;
   /** Case study the scenario comes from. */
   projectId: string;
@@ -16,16 +19,28 @@ export type ConsoleScenario = {
 
 export const consoleScenarios: ConsoleScenario[] = [
   {
+    id: "reconciliation",
+    label: { en: "Reconciliation · data", fr: "Rapprochement · données" },
+    projectId: "gildan-data-reconciliation",
+    lines: [
+      { kind: "cmd", text: { en: "$ reconcile --source “System A” --target “System B”", fr: "$ reconcile --source « Système A » --cible « Système B »" } },
+      { kind: "info", text: { en: "Hourly snapshot of both systems", fr: "Instantané horaire des deux systèmes" } },
+      { kind: "info", text: { en: "Comparing the two snapshots", fr: "Comparaison des deux instantanés" } },
+      { kind: "warn", text: { en: "Discrepancies grouped by type: missing in one system, value mismatch, stale sync", fr: "Écarts regroupés par type : absent d'un système, valeur différente, synchronisation périmée" } },
+      { kind: "ok", text: { en: "Report written, each group linked to a procedure: PROC-SYNC-01, PROC-SYNC-02, PROC-SYNC-03", fr: "Rapport produit, chaque groupe lié à une procédure : PROC-SYNC-01, PROC-SYNC-02, PROC-SYNC-03" } },
+    ],
+  },
+  {
     id: "m365",
     label: { en: "M365 · accounts", fr: "M365 · comptes" },
     projectId: "m365-azure-ai-lab",
     lines: [
-      { kind: "cmd", text: { en: "PS> .\\New-LabUsers.ps1 -Csv .\\hr.csv -WhatIf", fr: "PS> .\\New-LabUsers.ps1 -Csv .\\rh.csv -WhatIf" } },
-      { kind: "ok", text: { en: "Target tenant verified: NovaTech lab (trial)", fr: "Tenant cible vérifié : labo NovaTech (essai)" } },
-      { kind: "info", text: { en: "Preview: accounts, dynamic groups by department, group-based licences", fr: "Aperçu : comptes, groupes dynamiques par service, licences par groupe" } },
-      { kind: "info", text: { en: "Nothing is written without approval", fr: "Rien n'est écrit sans approbation" } },
-      { kind: "ask", text: { en: "Approve the changes? [y/N]  y", fr: "Approuver les changements ? [o/N]  o" } },
-      { kind: "ok", text: { en: "Applied: every change is recorded for cleanup", fr: "Appliqué : chaque création est notée pour le nettoyage" } },
+      { kind: "cmd", text: { en: "PS> New-LabUsersFromCsv -Path .\\users.csv -WhatIf", fr: "PS> New-LabUsersFromCsv -Path .\\users.csv -WhatIf" } },
+      { kind: "info", text: { en: "Preview (-WhatIf): 12 users selected, nothing written", fr: "Aperçu (-WhatIf) : 12 utilisateurs sélectionnés, rien n'est écrit" } },
+      { kind: "ok", text: { en: "Target check: tenant novatech-lab", fr: "Vérification de la cible : locataire novatech-lab" } },
+      { kind: "ask", text: { en: "Typed confirmation: target confirmed (bulk creation of users from the CSV)", fr: "Confirmation saisie : cible confirmée (création en lot des utilisateurs à partir du CSV)" } },
+      { kind: "ok", text: { en: "Applied: created 8, already existed 4, skipped 0, failed 0, manager links 11", fr: "Appliqué : 8 créés, 4 existaient déjà, 0 ignoré, 0 échec, 11 liens de gestionnaire" } },
+      { kind: "info", text: { en: "Log and inventory updated", fr: "Journal et inventaire mis à jour" } },
     ],
   },
   {
@@ -33,23 +48,13 @@ export const consoleScenarios: ConsoleScenario[] = [
     label: { en: "JD Market · alerts", fr: "JD Market · alertes" },
     projectId: "jd-market-v2",
     lines: [
-      { kind: "cmd", text: { en: "New watch: “automatic watch”", fr: "Nouvelle veille : « montre automatique »" } },
-      { kind: "info", text: { en: "Five listing sites checked on the plan's schedule", fr: "Cinq sites d'annonces vérifiés selon l'horaire du forfait" } },
-      { kind: "ok", text: { en: "New listing found", fr: "Nouvelle annonce trouvée" } },
-      { kind: "info", text: { en: "AI score: matches what you're looking for", fr: "Score IA : correspond à ce que vous cherchez" } },
-      { kind: "ok", text: { en: "Rules matched: alert sent to Telegram", fr: "Règles respectées : alerte envoyée sur Telegram" } },
-    ],
-  },
-  {
-    id: "trip",
-    label: { en: "TripChecker · verdict", fr: "TripChecker · verdict" },
-    projectId: "tripchecker",
-    lines: [
-      { kind: "cmd", text: { en: "Offer read on screen: $14.82 · 27 min · 14.2 mi", fr: "Offre lue à l'écran : 14,82 $ · 27 min · 14,2 mi" } },
-      { kind: "info", text: { en: "Earnings: $0.55/min · $1.04/mi", fr: "Revenu : 0,55 $/min · 1,04 $/mi" } },
-      { kind: "ok", text: { en: "Plausible reading: no impossible values", fr: "Lecture plausible : aucune valeur impossible" } },
-      { kind: "info", text: { en: "Driver's rules: minimum fare, pickup, destination", fr: "Règles du chauffeur : tarif minimum, prise en charge, destination" } },
-      { kind: "warn", text: { en: "Verdict: avoid this ride", fr: "Verdict : course à éviter" } },
+      { kind: "cmd", text: { en: "scheduler: due search queued", fr: "planificateur : recherche à lancer mise en file d'attente" } },
+      { kind: "info", text: { en: "A worker claims the job with a lease", fr: "Un worker prend la tâche avec un bail" } },
+      { kind: "info", text: { en: "One marketplace per search", fr: "Une place de marché par recherche" } },
+      { kind: "info", text: { en: "Listings normalized, already-seen ones dropped", fr: "Annonces normalisées, celles déjà vues écartées" } },
+      { kind: "info", text: { en: "AI score from 1 to 5, fallback model if needed", fr: "Score IA de 1 à 5, modèle de repli au besoin" } },
+      { kind: "ok", text: { en: "Rule met: score at least the user's strictness", fr: "Règle respectée : score au moins égal à la rigueur de l'utilisateur" } },
+      { kind: "ok", text: { en: "Alert written to the outbox, delivered by push or Telegram", fr: "Alerte écrite dans la boîte d'envoi, livrée par notification push ou Telegram" } },
     ],
   },
 ];

@@ -1,11 +1,14 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { site } from "@/content/site";
-import type { Locale, LS, LL } from "@/content/types";
+import type { LS, LL } from "@/content/types";
+import { LOCALE_COOKIE, otherLocale, swapLocale, type Locale } from "./locales";
 
 type I18nValue = {
   locale: Locale;
+  /** Switch language: remembers the choice and opens the same page in that language. */
   setLocale: (l: Locale) => void;
   toggle: () => void;
   /** Resolve a localized string. */
@@ -20,7 +23,8 @@ type I18nValue = {
 };
 
 const I18nContext = createContext<I18nValue | null>(null);
-const STORAGE_KEY = "amine-portfolio-locale";
+/** Where the previous version of the site kept the choice (before locale URLs). */
+const LEGACY_STORAGE_KEY = "amine-portfolio-locale";
 
 const PERIOD_FR: Record<string, string> = {
   Jan: "janv.", Feb: "févr.", Mar: "mars", Apr: "avr.", May: "mai", Jun: "juin", Jul: "juill.",
@@ -28,30 +32,42 @@ const PERIOD_FR: Record<string, string> = {
 };
 const periodFr = (period: string) => period.replace(/[A-Z][a-z]+/g, (word) => PERIOD_FR[word] ?? word);
 
-export function I18nProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("en");
+function saveChoice(locale: Locale) {
+  // One year; read by the proxy when a visitor opens a page without a locale.
+  document.cookie = `${LOCALE_COOKIE}=${locale}; Path=/; Max-Age=31536000; SameSite=Lax`;
+}
 
-  // Restore preference once mounted (avoids hydration mismatch).
+function hasSavedChoice() {
+  return document.cookie.split("; ").some((c) => c.startsWith(`${LOCALE_COOKIE}=`));
+}
+
+/** The locale comes from the URL (/fr or /en); the provider only resolves strings and switches pages. */
+export function I18nProvider({ locale, children }: { locale: Locale; children: React.ReactNode }) {
+  const router = useRouter();
+  const pathname = usePathname();
+
+  // A choice saved by the previous version of the site becomes the cookie the proxy reads.
   useEffect(() => {
-    const stored = (typeof window !== "undefined" && window.localStorage.getItem(STORAGE_KEY)) as Locale | null;
-    const guess: Locale | null =
-      stored ?? (typeof navigator !== "undefined" && navigator.language?.toLowerCase().startsWith("fr") ? "fr" : null);
-    // Intentional post-mount restore to avoid a hydration mismatch on first paint.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (guess && guess !== locale) setLocaleState(guess);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    if (hasSavedChoice()) return;
+    try {
+      const legacy = window.localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (legacy === "fr" || legacy === "en") saveChoice(legacy);
+    } catch {
+      /* storage unavailable */
+    }
   }, []);
 
-  useEffect(() => {
-    if (typeof document !== "undefined") document.documentElement.lang = locale;
-  }, [locale]);
+  const setLocale = useCallback(
+    (l: Locale) => {
+      saveChoice(l);
+      if (l === locale) return;
+      const { search, hash } = window.location;
+      router.push(`${swapLocale(pathname, l)}${search}${hash}`, { scroll: false });
+    },
+    [locale, pathname, router],
+  );
 
-  const setLocale = useCallback((l: Locale) => {
-    setLocaleState(l);
-    if (typeof window !== "undefined") window.localStorage.setItem(STORAGE_KEY, l);
-  }, []);
-
-  const toggle = useCallback(() => setLocale(locale === "en" ? "fr" : "en"), [locale, setLocale]);
+  const toggle = useCallback(() => setLocale(otherLocale(locale)), [locale, setLocale]);
 
   const value = useMemo<I18nValue>(
     () => ({

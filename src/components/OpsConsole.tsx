@@ -21,7 +21,7 @@ const TAG: Record<ConsoleLineKind, { glyph: string; tone: string; text: string }
 };
 
 /**
- * Hero console: three short illustrative runs, one per tab. Lines appear one
+ * Hero console: three short illustrative runs (sample data), one per tab. Lines appear one
  * at a time (under 3 s, then it stops); with reduced motion they all show at once.
  * Every scenario is laid out in the same grid cell, so the card never changes size.
  */
@@ -79,6 +79,8 @@ export function OpsConsole() {
           </span>
         )}
       </div>
+
+      <p className="border-b border-console-line px-4 py-2 font-mono text-xs leading-snug text-console-muted">{ui("consoleNote")}</p>
 
       <div role="tablist" aria-label={ui("consoleTabs")} className="flex border-b border-console-line px-2">
         {consoleScenarios.map((s, i) => {
@@ -159,8 +161,7 @@ export function OpsConsole() {
         })}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-console-line px-2 py-1 sm:px-3">
-        <p className="px-2 py-2 font-mono text-xs text-console-dim">{ui("consoleNote")}</p>
+      <div className="flex flex-wrap items-center justify-end border-t border-console-line px-2 py-1 sm:px-3">
         <div className="flex items-center">
           <button
             type="button"

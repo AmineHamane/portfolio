@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { ProjectStatus } from "@/content/types";
+import type { ModuleStatus, ProjectStatus } from "@/content/types";
 import { cn } from "@/lib/utils";
 
 type Variant = "primary" | "secondary" | "ghost";
@@ -45,13 +45,27 @@ export function Kbd({ children, className }: { children: ReactNode; className?: 
 
 const STATUS_TONE: Record<ProjectStatus, string> = {
   production: "bg-ok",
+  delivered: "bg-link",
+  "closed-test": "bg-warn",
   "in-progress": "bg-warn",
-  prototype: "bg-link",
+  prototype: "bg-fg-muted",
   coursework: "bg-fg-dim",
-  experiment: "bg-fg-dim",
 };
 
 /** Status colour dot. Always shown next to the status text, never alone. */
 export function StatusDot({ status, className }: { status: ProjectStatus; className?: string }) {
   return <span aria-hidden="true" className={cn("inline-block h-2 w-2 shrink-0 rounded-full", STATUS_TONE[status], className)} />;
+}
+
+const MODULE_TONE: Record<ModuleStatus, string> = {
+  tested: "bg-ok",
+  limited: "bg-warn",
+  "in-progress": "bg-link",
+  planned: "border border-fg-dim bg-transparent",
+  conceptual: "border border-dashed border-fg-dim bg-transparent",
+};
+
+/** Lab item status dot: filled when something was built, hollow when it was not. Never shown alone. */
+export function ModuleDot({ status, className }: { status: ModuleStatus; className?: string }) {
+  return <span aria-hidden="true" className={cn("inline-block h-2 w-2 shrink-0 rounded-full", MODULE_TONE[status], className)} />;
 }
