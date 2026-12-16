@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, Copy, Mail, MapPin, Phone } from "lucide-react";
+import { Check, Copy, Download, Mail, MapPin, Phone } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { GithubIcon } from "./icons";
 import { Reveal } from "./Reveal";
 import { Eyebrow, buttonClass } from "./ui";
+
+const CV_PDF = { fr: "/Amine_Hamane_CV_FR.pdf", en: "/Amine_Hamane_CV_EN.pdf" } as const;
 
 export function Contact() {
   const { t, ui, site } = useI18n();
@@ -40,37 +42,42 @@ export function Contact() {
             <p className="mt-4 max-w-xl text-base leading-relaxed text-fg-muted sm:text-lg">{ui("contactSub")}</p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href={`mailto:${email}`} className={buttonClass("primary", "px-5")}>
-                <Mail className="h-4 w-4" aria-hidden="true" />
-                {ui("emailMe")}
+              <a href={`mailto:${email}`} className={buttonClass("primary", "max-w-full px-5")}>
+                <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span className="truncate">{email}</span>
               </a>
-              <button type="button" onClick={copy} className={buttonClass("secondary", "max-w-full px-5")}>
+              <button type="button" onClick={copy} className={buttonClass("secondary", "px-5")}>
                 {copied ? <Check className="h-4 w-4 text-ok" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
-                <span className="truncate">{copied ? ui("copied") : email}</span>
-                <span className="sr-only">— {ui("copyEmail")}</span>
+                {copied ? ui("copied") : ui("copyEmail")}
               </button>
-              <span role="status" className="sr-only">
+              <span aria-live="polite" className="sr-only">
                 {copied ? ui("copied") : ""}
               </span>
+            </div>
+
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <a href={`tel:${phone.replace(/[^0-9+]/g, "")}`} className={buttonClass("secondary", "px-5")}>
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                {ui("callMe")} <span className="font-mono">{phone}</span>
+              </a>
               <a href={githubUrl} target="_blank" rel="noopener noreferrer" className={buttonClass("secondary", "px-5")}>
                 <GithubIcon className="h-4 w-4" />
                 {ui("viewGithub")}
               </a>
+              <a href={CV_PDF.fr} download className={buttonClass("secondary", "px-5")}>
+                <Download className="h-4 w-4" aria-hidden="true" />
+                {ui("cvPdfFr")}
+              </a>
+              <a href={CV_PDF.en} download className={buttonClass("secondary", "px-5")}>
+                <Download className="h-4 w-4" aria-hidden="true" />
+                {ui("cvPdfEn")}
+              </a>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-1 border-t border-border pt-5 text-sm text-fg-muted">
-              <a
-                href={`tel:${phone.replace(/[^0-9+]/g, "")}`}
-                className="-ml-2 inline-flex min-h-11 items-center gap-2 rounded-[8px] px-2 font-mono transition-colors hover:text-fg"
-              >
-                <Phone className="h-4 w-4 text-link" aria-hidden="true" />
-                {phone}
-              </a>
-              <span className="inline-flex min-h-11 items-center gap-2">
-                <MapPin className="h-4 w-4 text-link" aria-hidden="true" />
-                {t(site.identity.location)}
-              </span>
-            </div>
+            <p className="mt-6 inline-flex min-h-11 items-center gap-2 border-t border-border pt-5 text-sm text-fg-muted sm:mt-8">
+              <MapPin className="h-4 w-4 text-link" aria-hidden="true" />
+              {t(site.identity.location)}
+            </p>
           </div>
         </div>
       </Reveal>

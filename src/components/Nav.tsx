@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "motion/react";
-import { Download, Menu, Moon, Search, Sun, X } from "lucide-react";
+import { ChevronDown, Download, FileText, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { openPalette } from "@/lib/palette";
 import { SECTIONS } from "@/lib/sections";
@@ -42,8 +42,90 @@ function LanguageSwitch({ className }: { className?: string }) {
   );
 }
 
+const CV_PDF = { fr: "/Amine_Hamane_CV_FR.pdf", en: "/Amine_Hamane_CV_EN.pdf" } as const;
+
+/** The CV files, current language first: [href, label key, is a PDF download]. */
+function useCvLinks() {
+  const { ui, locale } = useI18n();
+  const first = locale === "fr" ? "fr" : "en";
+  const second = first === "fr" ? "en" : "fr";
+  const label = (l: "fr" | "en") => ui(l === "fr" ? "cvPdfFr" : "cvPdfEn");
+  return [
+    { href: CV_PDF[first], label: label(first), pdf: true },
+    { href: CV_PDF[second], label: label(second), pdf: true },
+    { href: `/${locale}/cv`, label: ui("cvOnline"), pdf: false },
+  ];
+}
+
+const cvItemClass =
+  "flex min-h-11 items-center gap-2 rounded-[8px] px-3 text-sm text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg";
+
+/** Desktop "CV" control: a button that opens the two PDFs and the online CV. */
+function CvMenu() {
+  const { ui } = useI18n();
+  const links = useCvLinks();
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const panelId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      wrapRef.current?.querySelector("button")?.focus();
+    };
+    const onDown = (e: PointerEvent) => {
+      if (!wrapRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
+  }, [open]);
+
+  return (
+    <div ref={wrapRef} className="relative hidden sm:block">
+      <button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-controls={panelId}
+        aria-label={ui("downloadCv")}
+        className={buttonClass("primary", "px-3.5")}
+      >
+        <Download className="h-4 w-4" aria-hidden="true" />
+        CV
+        <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", open && "rotate-180")} aria-hidden="true" />
+      </button>
+      {open && (
+        <ul id={panelId} className="card absolute right-0 top-full z-10 mt-2 w-64 p-1.5 shadow-pop">
+          {links.map((l) => (
+            <li key={l.href}>
+              {l.pdf ? (
+                <a href={l.href} download onClick={() => setOpen(false)} className={cvItemClass}>
+                  <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  {l.label}
+                </a>
+              ) : (
+                <Link href={l.href} onClick={() => setOpen(false)} className={cvItemClass}>
+                  <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  {l.label}
+                </Link>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export function Nav() {
   const { ui } = useI18n();
+  const cvLinks = useCvLinks();
   const theme = useTheme();
   const apple = useIsApple();
   const reduce = useReducedMotion();
@@ -180,10 +262,7 @@ export function Nav() {
               {theme === "dark" ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
             </button>
 
-            <Link href="/cv" aria-label={ui("downloadCv")} className={buttonClass("primary", "hidden px-3.5 sm:inline-flex")}>
-              <Download className="h-4 w-4" aria-hidden="true" />
-              CV
-            </Link>
+            <CvMenu />
 
             <button
               id="menu-button"
@@ -233,12 +312,28 @@ export function Nav() {
                   </li>
                 ))}
               </ul>
-              <div className="mx-auto flex max-w-6xl items-center gap-2 px-4 pb-4 sm:hidden">
+              <div className="mx-auto max-w-6xl border-t border-hairline px-4 py-3 sm:px-6">
+                <p className="mono-label px-3 pb-1">{ui("downloadCv")}</p>
+                <ul>
+                  {cvLinks.map((l) => (
+                    <li key={l.href}>
+                      {l.pdf ? (
+                        <a href={l.href} download onClick={() => setMenuOpen(false)} className={cn(cvItemClass, "min-h-12 text-base")}>
+                          <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          {l.label}
+                        </a>
+                      ) : (
+                        <Link href={l.href} onClick={() => setMenuOpen(false)} className={cn(cvItemClass, "min-h-12 text-base")}>
+                          <FileText className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          {l.label}
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="mx-auto max-w-6xl px-4 pb-4 sm:hidden">
                 <LanguageSwitch />
-                <Link href="/cv" className={buttonClass("primary", "flex-1")}>
-                  <Download className="h-4 w-4" aria-hidden="true" />
-                  {ui("downloadCv")}
-                </Link>
               </div>
             </motion.nav>
           )}

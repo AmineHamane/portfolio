@@ -4,14 +4,14 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExtern
 import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
-import { CornerDownLeft, FileText, FolderOpen, Hash, Languages, Mail, Moon, Search, Sun, Wrench } from "lucide-react";
+import { CornerDownLeft, Download, FileText, FolderOpen, Hash, Languages, Mail, Moon, Search, Sun, Wrench } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { lockPage, restoreFocus } from "@/lib/modal";
 import { goToSection, onPaletteRequest } from "@/lib/palette";
 import { openProject } from "@/lib/projectLink";
-import { CATEGORY_UI } from "@/lib/projectMeta";
+import { ORIGIN_UI, STATUS_UI } from "@/lib/projectMeta";
 import { SECTIONS } from "@/lib/sections";
-import { requestSkill, skillIndex } from "@/lib/skillIndex";
+import { CONTEXT_UI, requestSkill, skillIndex, skillLabel } from "@/lib/skillIndex";
 import { setTheme, useTheme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import { GithubIcon } from "./icons";
@@ -46,6 +46,18 @@ function score(item: Item, q: string, tokens: string[]): number | null {
 }
 
 const noSubscribe = () => () => {};
+
+const CV_PDF = { fr: "/Amine_Hamane_CV_FR.pdf", en: "/Amine_Hamane_CV_EN.pdf" } as const;
+
+/** Start a file download without leaving the page. */
+function downloadFile(href: string) {
+  const a = document.createElement("a");
+  a.href = href;
+  a.download = "";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
 
 export function CommandPalette() {
   const [open, setOpen] = useState(false);
@@ -104,7 +116,7 @@ export function CommandPalette() {
 }
 
 function PaletteDialog({ onClose }: { onClose: (restoreFocus: boolean) => void }) {
-  const { ui, t, tp, toggle, site } = useI18n();
+  const { ui, t, toggle, site, locale } = useI18n();
   const theme = useTheme();
   const router = useRouter();
   const reduce = useReducedMotion();
@@ -137,13 +149,14 @@ function PaletteDialog({ onClose }: { onClose: (restoreFocus: boolean) => void }
       });
     }
     for (const p of site.projects) {
-      const category = ui(CATEGORY_UI[p.category]);
+      const origin = ui(ORIGIN_UI[p.origin]);
+      const status = ui(STATUS_UI[p.status]);
       list.push({
         key: `project-${p.id}`,
         group: "projects",
-        label: p.name,
-        hint: p.period ? `${category} · ${tp(p.period)}` : category,
-        search: norm([p.name, t(p.tagline), category, ...p.techStack].join(" ")),
+        label: t(p.name),
+        hint: `${origin} · ${status}`,
+        search: norm([t(p.name), t(p.tagline), origin, status, ...p.techStack].join(" ")),
         icon: FolderOpen,
         run: () => {
           onClose(false);
@@ -152,34 +165,58 @@ function PaletteDialog({ onClose }: { onClose: (restoreFocus: boolean) => void }
       });
     }
     for (const e of skillIndex.values()) {
-      if (!e.hits.length) continue;
-      const parts = [];
+      const parts = [ui(CONTEXT_UI[e.context])];
       if (e.projects) parts.push(`${e.projects} ${e.projects === 1 ? ui("projectOne") : ui("projectMany")}`);
       if (e.jobs) parts.push(`${e.jobs} ${e.jobs === 1 ? ui("roleOne") : ui("roleMany")}`);
       list.push({
-        key: `skill-${e.skill}`,
+        key: `skill-${e.skill.name}`,
         group: "skills",
-        label: e.skill,
+        label: skillLabel(e.skill, locale),
         hint: parts.join(" · "),
-        search: norm(e.skill),
+        search: norm([e.skill.name, e.skill.fr ?? "", ...(e.skill.aliases ?? [])].join(" ")),
         icon: Wrench,
         run: () => {
           onClose(false);
-          requestSkill(e.skill);
+          requestSkill(e.skill.name);
+          goToSection("skills", !reduce);
         },
       });
     }
     list.push(
       {
-        key: "action-cv",
+        key: "action-cv-fr",
         group: "actions",
-        label: ui("downloadCv"),
-        hint: "/cv",
-        search: norm(`${ui("downloadCv")} cv resume pdf`),
+        label: ui("cvPdfFr"),
+        hint: "PDF",
+        search: norm(`${ui("downloadCv")} ${ui("cvPdfFr")} cv resume pdf francais french`),
+        icon: Download,
+        run: () => {
+          onClose(true);
+          downloadFile(CV_PDF.fr);
+        },
+      },
+      {
+        key: "action-cv-en",
+        group: "actions",
+        label: ui("cvPdfEn"),
+        hint: "PDF",
+        search: norm(`${ui("downloadCv")} ${ui("cvPdfEn")} cv resume pdf anglais english`),
+        icon: Download,
+        run: () => {
+          onClose(true);
+          downloadFile(CV_PDF.en);
+        },
+      },
+      {
+        key: "action-cv-online",
+        group: "actions",
+        label: ui("cvOnline"),
+        hint: `/${locale}/cv`,
+        search: norm(`${ui("cvOnline")} cv resume en ligne online`),
         icon: FileText,
         run: () => {
           onClose(false);
-          router.push("/cv");
+          router.push(`/${locale}/cv`);
         },
       },
       {
@@ -231,7 +268,7 @@ function PaletteDialog({ onClose }: { onClose: (restoreFocus: boolean) => void }
       },
     );
     return list;
-  }, [ui, t, tp, toggle, site, theme, router, reduce, onClose]);
+  }, [ui, t, toggle, site, locale, theme, router, reduce, onClose]);
 
   const q = norm(query.trim());
   const groups = useMemo(() => {

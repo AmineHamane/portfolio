@@ -1,9 +1,11 @@
 "use client";
 
-import { ArrowUp, Mail } from "lucide-react";
+import { ArrowUp, Download, Mail } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { GithubIcon } from "./icons";
 import { buttonClass, iconButtonClass } from "./ui";
+
+const CV_PDF = { fr: "/Amine_Hamane_CV_FR.pdf", en: "/Amine_Hamane_CV_EN.pdf" } as const;
 
 export function Footer() {
   const { ui, site } = useI18n();
@@ -27,7 +29,15 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <a href={CV_PDF.fr} download className={buttonClass("ghost")}>
+            <Download className="h-4 w-4" aria-hidden="true" />
+            {ui("cvPdfFr")}
+          </a>
+          <a href={CV_PDF.en} download className={buttonClass("ghost")}>
+            <Download className="h-4 w-4" aria-hidden="true" />
+            {ui("cvPdfEn")}
+          </a>
           <a href={`mailto:${site.identity.email}`} aria-label={ui("emailMe")} className={iconButtonClass()}>
             <Mail className="h-4 w-4" aria-hidden="true" />
           </a>

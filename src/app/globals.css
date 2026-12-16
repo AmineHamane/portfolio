@@ -72,7 +72,7 @@
   --color-accent-hover: #1c44b3;
   --color-accent-soft: #e3ebff;
   --color-link: #2453d6;
-  --color-ok: #0f7b55;
+  --color-ok: #0e7350;
   --color-warn: #a15c00;
   --shadow-card: 0 18px 40px -30px rgba(15, 18, 23, 0.25);
   --shadow-pop: 0 30px 70px -40px rgba(15, 18, 23, 0.35);
@@ -207,4 +207,12 @@
   .cv-grid { grid-template-columns: 1fr 2.6fr !important; gap: 7mm !important; }
   .cv-grid section { margin-top: 4mm !important; }
   .cv-sheet h2 { break-after: avoid; }
+}
+
+/* Reduced motion: revealed blocks are visible from the first paint, with no fade or movement. */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
